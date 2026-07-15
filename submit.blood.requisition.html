@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Portal - New Request</title>
+  <style>
+    :root {
+      --navy: #25477e;
+      --navy-dark: #1c3765;
+      --red: #d90429;
+      --red-dark: #c0201f;
+      --maroon: #7f1010;
+      --ink: #111111;
+      --muted: #555555;
+      --line: #9aa3ad;
+      --bg: #ffffff;
+      --card-border: #8f9aa6;
+      --form-bg: #f0eeec;
+      --input-bg: #d4d4d4;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      background: #e9edf2;
+      color: var(--ink);
+    }
+
+    .phone {
+      width: 100%;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+    }
+
+    /* ---------- Top navbar ---------- */
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: #2e1212;
+      padding: 12px 32px;
+    }
+
+    .navbar .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+    }
+
+    .navbar .brand-name {
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    .navbar .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .nav-pill {
+      display: inline-block;
+      padding: 9px 28px;
+      border-radius: 999px;
+      background: #d4d4d4;
+      color: #111111;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .nav-pill.active {
+      background: #d97878;
+    }
+
+    /* ---------- Page header ---------- */
+
+    .page-header {
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 26px 20px 20px;
+      border-radius: 0 0 14px 14px;
+    }
+
+    .page-header h1 {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: 0.2px;
+    }
+
+    .page-header h1 .icon {
+      font-size: 26px;
+      vertical-align: -2px;
+      margin-right: 6px;
+    }
+
+    .page-header .subtitle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      font-size: 14px;
+      color: #d7e2f2;
+    }
+
+    .page-header .subtitle .dot {
+      display: inline-flex;
+      align-items: center;
+      margin: 0 10px;
+      font-size: 10px;
+      line-height: 1;
+      color: #d7e2f2;
+    }
+
+    /* ---------- Tab pills ---------- */
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 14px;
+      padding: 20px 24px 8px;
+    }
+
+    @media (min-width: 700px) {
+      .tabs {
+        justify-content: center;
+      }
+    }
+
+    .tab {
+      display: inline-block;
+      padding: 8px 22px;
+      border-radius: 999px;
+      border: 1.5px solid var(--card-border);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    /* ---------- Registration form ---------- */
+.form-section {
+      max-width: 900px;
+      margin: 48px auto 60px auto;
+      background: #d7d7d7;
+      border-radius: 6px;
+      padding: 48px 90px 56px 90px;
+    }
+
+    .form-section h2 {
+      text-align: center;
+      font-size: 30px;
+      font-weight: 800;
+      color: #111;
+    }
+
+    .form-section .subtitle {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #222;
+      margin-top: 6px;
+      margin-bottom: 36px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 80px;
+      margin-bottom: 34px;
+    }
+
+    .form-row .field + .field {
+      max-width: 42%;
+    }
+
+    .field {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .field label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 10px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      font-family: inherit;
+      font-size: 14px;
+      color: #333;
+      background: #efefef;
+      border: 1px solid #d0d0d0;
+      border-radius: 3px;
+      padding: 10px 12px;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: #b32438;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: #aaa;
+    }
+
+    .field select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'><path d='M1 1l7 7 7-7' fill='none' stroke='%23888' stroke-width='2'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 36px;
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 64px;
+    }
+
+    .submit-btn {
+      display: block;
+      width: 100%;
+      margin-top: 44px;
+      background: #d92637;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      border-radius: 4px;
+      padding: 14px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .submit-btn:hover {
+      background: #c01f2f;
+    }
+
+    .submit-btn .arrow {
+      display: inline-block;
+      margin-left: 8px;
+      transition: transform 0.15s ease;
+    }
+
+    .submit-btn:hover .arrow {
+      transform: translateX(4px);
+    }
+    
+    
+  </style>
+</head>
+<body>
+<div class="phone">
+
+  <!-- Top navbar -->
+  <nav class="navbar">
+    <a class="brand" href="#">
+      <svg width="44" height="52" viewBox="0 0 44 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22 3 C22 3 6 24 6 35 C6 44 13 49 22 49 C31 49 38 44 38 35 C38 24 22 3 22 3 Z"
+              stroke="#e8271b" stroke-width="5" fill="none" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">LIFE LINK</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-pill" href="index.html">Home</a>
+      <a class="nav-pill" href="donor.portal.html">Donor</a>
+      <a class="nav-pill active" href="hospital.portal.html">Hospital</a>
+      <a class="nav-pill" href="administrator.dashboard.html">Admin</a>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="page-header">
+    <h1><span class="icon">🏥</span>Hospital portal</h1>
+    <p class="subtitle">
+      <span>Search live inventory</span><span class="dot">•</span><span>Submit blood requisitions</span><span class="dot">•</span><span>Track orders</span>
+    </p>
+  </header>
+
+  <!-- Tabs -->
+  <nav class="tabs">
+    <a class="tab" href="hospital.portal.html">search inventory</a>
+    <a class="tab active" href="submit.blood.requisition.html">New Request</a>
+    <a class="tab" href="track.html">Track Order</a>
+    <a class="tab " href="hospital.registration.html">Register Hospital</a>
+    <a class="tab" href="hospital.profile.html">Profile</a>
+    <a class="tab" href="sign.up.html">Logout</a>
+  </nav>
+ <!-- Requisition form -->
+  <section class="form-section">
+    <h2>Submit Blood Requisition</h2>
+    <p class="subtitle">Fill in patient and requirement details</p>
+
+    <form>
+      <div class="form-row">
+        <div class="field">
+          <label for="hospital-name">Hospital Name</label>
+          <input type="text" id="hospital-name" name="hospitalName" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="patient-id">Patient ID</label>
+          <input type="text" id="patient-id" name="patientId" />
+        </div>
+        <div class="field">
+          <label for="blood-group">Required Blood Group</label>
+          <select id="blood-group" name="bloodGroup">
+            <option value="" selected>Select</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="volume">Volume Required (ml)</label>
+          <input type="number" id="volume" name="volume" min="0" />
+        </div>
+        <div class="field">
+          <label for="component-type">Component Types</label>
+          <select id="component-type" name="componentType">
+            <option value="" selected></option>
+            <option value="whole-blood">Whole Blood</option>
+            <option value="packed-red-cells">Packed Red Cells</option>
+            <option value="platelets">Platelets</option>
+            <option value="fresh-frozen-plasma">Fresh Frozen Plasma</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="deadline">Required by (Deadline)</label>
+          <input type="date" id="deadline" name="deadline" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="priority">Priority Level</label>
+          <select id="priority" name="priority">
+            <option value="" selected></option>
+            <option value="critical">Critical — Within 1 hour</option>
+            <option value="urgent">Urgent — Within 6 hours</option>
+            <option value="standard">Standard — Within 24 hours</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="notes">Clinical Notes</label>
+          <textarea id="notes" name="notes" placeholder="Patient condition"></textarea>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn">Submit Requisition <span class="arrow">&rarr;</span></button>
+    </form>
+  </section>
+
+</body>
+</html>
+

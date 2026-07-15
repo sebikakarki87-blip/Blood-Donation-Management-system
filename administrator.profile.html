@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life Link - Admin Profile</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#eef2f7;
+}
+
+/* Header */
+.header{
+    background:#8b0000;
+    color:#fff;
+    padding:22px 35px;
+}
+
+.header h1{
+    font-size:30px;
+}
+
+/* Close Button */
+.close-btn{
+    position:fixed;
+    top:18px;
+    right:20px;
+    width:36px;
+    height:36px;
+    background:#fff;
+    color:#8b0000;
+    border-radius:50%;
+    text-decoration:none;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:24px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.close-btn:hover{
+    background:#8b0000;
+    color:#fff;
+    border:2px solid #fff;
+}
+
+/* Profile Card */
+.profile-card{
+    width:90%;
+    max-width:700px;
+    margin:35px auto 20px;
+    background:#fff;
+    border-radius:12px;
+    padding:30px;
+    box-shadow:0 4px 10px rgba(0,0,0,.1);
+}
+
+.profile-card h2{
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+.profile-card p{
+    margin:8px 0;
+    font-size:16px;
+}
+
+/* Details */
+.details{
+    width:90%;
+    max-width:700px;
+    margin:20px auto;
+    background:#fff;
+    border-radius:12px;
+    padding:25px;
+    box-shadow:0 4px 10px rgba(0,0,0,.1);
+}
+
+.details h3{
+    color:#8b0000;
+    margin-bottom:18px;
+}
+
+.detail-row{
+    display:flex;
+    justify-content:space-between;
+    padding:14px 0;
+    border-bottom:1px solid #ddd;
+    font-size:15px;
+}
+
+.detail-row:last-child{
+    border-bottom:none;
+}
+
+/* Status Badge */
+.status{
+    color:green;
+    font-weight:bold;
+}
+
+/* Responsive */
+@media(max-width:768px){
+
+.detail-row{
+    flex-direction:column;
+    gap:6px;
+}
+
+.profile-card,
+.details{
+    width:95%;
+}
+
+}
+</style>
+
+</head>
+
+<body>
+
+<a href="administrator.dashboard.html" class="close-btn">&times;</a>
+
+<!-- Header -->
+<section class="header">
+    <h1>Admin Profile</h1>
+</section>
+
+<!-- Profile -->
+<section class="profile-card">
+
+    <h2>System Administrator</h2>
+
+    <p>Admin ID : <b></b></p>
+
+    <p>Status : <span class="status"></span></p>
+
+</section>
+
+<!-- Information -->
+<section class="details">
+
+<h3>Profile Information</h3>
+
+<div class="detail-row">
+    <span>Full Name</span>
+    <b> </b>
+</div>
+
+<div class="detail-row">
+    <span>Email</span>
+    <b></b>
+</div>
+
+<div class="detail-row">
+    <span>Phone Number</span>
+    <b></b>
+</div>
+
+<div class="detail-row">
+    <span>Role</span>
+    <b></b>
+</div>
+
+<div class="detail-row">
+    <span>Username</span>
+    <b></b>
+</div>
+
+<div class="detail-row">
+    <span>Last Login</span>
+    <b></b>
+</div>
+
+</section>
+
+</body>
+</html>

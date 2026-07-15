@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Life Link - Login</title>
+  <style>
+    :root {
+      --red: #f4362c;
+      --red-dark: #b3121b;
+      --ink: #111111;
+      --input-bg: #e3e3e6;
+      --bg: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .login-page {
+      max-width: 560px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 25px 20px 40px;
+      text-align: center;
+    }
+
+    /*Back arrow */
+    .back-arrow {
+      position: absolute;
+      top: 24px;
+      left: 28px;
+      color: var(--ink);
+      text-decoration: none;
+      line-height: 1;
+    }
+
+    .back-arrow svg {
+      width: 34px;
+      height: 34px;
+      display: block;
+    }
+    /*Logo&tagline*/
+    .logo svg {
+      width: 150px;
+      height: auto;
+    }
+
+    .tagline {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.5;
+      margin-top: 12px;
+    }
+    /*Login form*/
+    .login-title {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 28px 0 24px;
+    }
+
+    .login-title .icon {
+      font-size: 26px;
+      margin-right: 4px;
+    }
+
+    form {
+      text-align: left;
+    }
+
+    .field {
+      margin-bottom: 24px;
+    }
+
+    .field label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .field label .icon {
+      font-size: 17px;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .field input {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      background: var(--input-bg);
+      padding: 13px 16px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--ink);
+    }
+
+    .toggle-password {
+      position: absolute;
+      top: 50%;
+      right: 16px;
+      transform: translateY(-50%);
+      border: none;
+      background: none;
+      font-size: 20px;
+      cursor: pointer;
+      line-height: 1;
+      padding: 4px;
+    }
+    /*Options row */
+    .options-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 4px 2px 40px;
+    }
+
+    .keep-signed {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .keep-signed input {
+      display: none;
+    }
+
+    .keep-signed .checkmark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #b6b6b6;
+      background: #ffffff;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .keep-signed input:checked + .checkmark {
+      background: #e8493f;
+      border-color: #e8493f;
+    }
+
+    .forgot {
+      font-size: 15px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    /*Login button */
+    .btn-login {
+      display: block;
+      width: 100%;
+      max-width: 280px;
+      margin: 0 auto;
+      border: none;
+      border-radius: 999px;
+      background: var(--red);
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 800;
+      font-family: inherit;
+      padding: 12px;
+      cursor: pointer;
+    }
+
+    .register-line {
+      font-size: 15px;
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .register-line a {
+      color: var(--red);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+<a class="back-arrow" href="index.html" aria-label="Go back">
+  <svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M21 7 L11 17 L21 27" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M11 17 H29" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+  </svg>
+</a>
+<div class="login-page">
+
+  <div class="logo">
+    <svg viewBox="0 0 220 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Heart in hand">
+      <path d="M110 92 C96 76 66 58 66 34 C66 18 78 8 92 8 C101 8 108 13 110 19 C112 13 119 8 128 8 C142 8 154 18 154 34 C154 58 124 76 110 92 Z"
+            fill="#c0161d"/>
+      <circle cx="110" cy="38" r="16" fill="none" stroke="#111111" stroke-width="3"/>
+      <path d="M105 30 h10 v5 h5 v10 h-5 v5 h-10 v-5 h-5 v-10 h5 Z" fill="#111111"/>
+      <path d="M28 108 C42 96 56 94 66 100 C76 106 88 112 102 114 C114 116 126 116 132 120 C136 123 134 128 128 129 L96 130
+               C118 132 152 128 172 118 C182 113 192 116 188 124 C182 136 158 148 130 154 C102 160 72 156 54 146 C44 140 34 132 28 126 Z"
+            fill="#333333"/>
+    </svg>
+  </div>
+
+  <p class="tagline">Every Drop Counts,<br>Every Life Matters</p>
+
+  <h1 class="login-title"><span class="icon">🩺</span>Login</h1>
+
+  <form>
+    <div class="field">
+      <label for="email"><span class="icon">✉️</span>Email Address</label>
+      <div class="input-wrap">
+        <input type="email" id="email" autocomplete="email">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="password"><span class="icon">🔒</span>Password</label>
+      <div class="input-wrap">
+        <input type="password" id="password" autocomplete="current-password">
+        <button type="button" class="toggle-password" id="togglePassword" aria-label="Show password">👁️</button>
+      </div>
+    </div>
+
+    <div class="options-row">
+      <label class="keep-signed">
+        <input type="checkbox" checked>
+        <span class="checkmark">✔</span>
+        Keep Me Signed In
+      </label>
+      <a class="forgot" href="donor.forget.password.html">Forgot password</a>
+    </div>
+
+    <button type="submit" class="btn-login">Login</button>
+    <p class="register-line">Don't have an account?<a href="donor.account.html">Register</a></p>
+  </form>
+</div>
+
+<script>
+  document.getElementById('togglePassword').addEventListener('click', function () {
+    var input = document.getElementById('password');
+    input.type = input.type === 'password' ? 'text' : 'password';
+  });
+</script>
+</body>
+</html>

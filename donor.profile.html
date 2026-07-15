@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life Link - Donor Profile</title>
+
+<style>
+:root{
+  --maroon-bg:#2e1212;
+  --maroon-header:#6d0f0f;
+  --red:#d90429;
+  --card-bg:#b3b3b3;
+  --page-bg:#d9d9d9;
+  --ink:#111;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:"Segoe UI",Arial,sans-serif;
+  background:var(--page-bg);
+  color:var(--ink);
+}
+
+/* Navbar */
+
+.navbar{
+  background:var(--maroon-bg);
+  padding:12px 32px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.brand{
+  color:#fff;
+  font-size:20px;
+  font-weight:800;
+}
+
+.nav-links{
+  display:flex;
+  gap:15px;
+}
+
+.nav-pill{
+  text-decoration:none;
+  background:#d4d4d4;
+  color:#111;
+  padding:10px 22px;
+  border-radius:999px;
+  font-weight:700;
+}
+
+.nav-pill:hover{
+  background:#d90429;
+  color:#fff;
+}
+
+/* Header */
+
+.header{
+  background:var(--maroon-header);
+  color:#fff;
+  padding:35px 40px;
+}
+
+.header h1{
+  font-size:34px;
+}
+.header-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.close-btn{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:#fff;
+    color:#6d0f0f;
+    text-decoration:none;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.close-btn:hover{
+    background:#d90429;
+    color:#fff;
+}
+/* Profile */
+
+.profile-container{
+  width:92%;
+  margin:35px auto;
+  background:#fff;
+  border-radius:16px;
+  padding:30px;
+  display:flex;
+  align-items:center;
+  gap:40px;
+  box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.photo-section{
+  text-align:center;
+}
+
+.photo-box{
+  width:170px;
+  height:170px;
+  border-radius:50%;
+  overflow:hidden;
+  border:5px solid var(--red);
+  cursor:pointer;
+  transition:.3s;
+}
+
+.photo-box:hover{
+  transform:scale(1.03);
+}
+
+.profile-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.profile-info h2{
+  font-size:30px;
+  margin-bottom:15px;
+}
+
+.profile-info p{
+  margin:8px 0;
+  font-size:18px;
+}
+
+/* Details */
+
+.details{
+  width:92%;
+  margin:auto;
+  background:var(--card-bg);
+  padding:30px;
+  border-radius:15px;
+}
+
+.details h2{
+  margin-bottom:20px;
+}
+
+.detail-row{
+  display:flex;
+  justify-content:space-between;
+  padding:14px 5px;
+  border-bottom:1px solid #888;
+}
+
+.detail-row:last-child{
+  border-bottom:none;
+}
+
+/* Buttons */
+
+.buttons{
+  width:92%;
+  margin:35px auto;
+  display:flex;
+  gap:20px;
+}
+
+.btn{
+  border:none;
+  text-decoration:none;
+  padding:14px 28px;
+  border-radius:8px;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.update{
+  background:#d90429;
+  color:#fff;
+}
+
+
+/* Photo Popup */
+
+.photo-modal,
+.modal-overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.45);
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+
+.photo-modal.open,
+.modal-overlay.open{
+  display:flex;
+}
+
+.photo-choice{
+  width:280px;
+  background:#fff;
+  border-radius:12px;
+  overflow:hidden;
+}
+
+.photo-choice h3{
+  padding:16px;
+  text-align:center;
+  border-bottom:1px solid #ddd;
+}
+
+.photo-choice label{
+  display:block;
+  padding:16px;
+  text-align:center;
+  cursor:pointer;
+  border-bottom:1px solid #eee;
+}
+
+.photo-choice label:hover{
+  background:#f3f3f3;
+}
+
+.photo-choice input{
+  display:none;
+}
+
+/* Update Modal */
+
+.modal{
+  width:430px;
+  background:#fff;
+  border-radius:15px;
+  padding:30px;
+  position:relative;
+}
+
+.modal-close{
+  position:absolute;
+  top:12px;
+  right:18px;
+  border:none;
+  background:none;
+  font-size:24px;
+  cursor:pointer;
+}
+
+.modal h2{
+  margin-bottom:20px;
+}
+
+.modal label{
+  display:block;
+  margin-top:15px;
+  font-weight:600;
+}
+
+.modal input{
+  width:100%;
+  padding:12px;
+  margin-top:6px;
+  border:1px solid #ccc;
+  border-radius:8px;
+}
+
+.btn-save{
+  width:100%;
+  margin-top:25px;
+  padding:14px;
+  background:#d90429;
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  font-size:16px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+</nav>
+<section class="header">
+
+<div class="header-top">
+
+<h1>Donor Profile</h1>
+
+<a href="donor.portal.html" class="close-btn">&times;</a>
+
+</div>
+
+</section>
+
+<section class="profile-container">
+
+<div class="photo-section">
+
+<div class="photo-box" onclick="openPhotoOption()">
+<img src="donor-photo.jpg" id="profileImage" class="profile-img">
+</div>
+
+</div>
+
+<div class="profile-info">
+
+<h2>Donor Name</h2>
+
+<p><b>Blood Group:</b></p>
+<p><b>Donor ID:</b></p>
+
+</div>
+
+</section>
+<!-- Personal Information -->
+
+<section class="details">
+
+<h2>Personal Information</h2>
+
+<div class="detail-row">
+<span>Full Name</span>
+<b></b>
+</div>
+
+<div class="detail-row">
+<span>Email</span>
+<b></b>
+</div>
+
+<div class="detail-row">
+<span>Phone Number</span>
+<b></b>
+</div>
+
+<div class="detail-row">
+<span>Address</span>
+<b></b>
+</div>
+
+<div class="detail-row">
+<span>Blood Group</span>
+<b></b>
+</div>
+
+<div class="detail-row">
+<span>Total Donations</span>
+<b></b>
+</div>
+
+<div class="detail-row">
+<span>Last Donation</span>
+<b></b>
+</div>
+
+</section>
+
+
+<!-- Buttons -->
+
+<div class="buttons">
+
+<button class="btn update" id="openUpdateProfile">
+Update Profile
+</button>
+
+</div>
+
+<!-- Photo Popup -->
+
+<div class="photo-modal" id="photoModal">
+
+<div class="photo-choice">
+
+<h3>Select Profile Photo</h3>
+
+<label>
+Select from Gallery
+<input type="file" accept="image/*" onchange="previewImage(event)">
+</label>
+
+<label>
+Take Photo
+<input type="file" accept="image/*" capture="environment" onchange="previewImage(event)">
+</label>
+
+</div>
+
+</div>
+
+
+<!-- Update Profile Popup -->
+
+<div class="modal-overlay" id="profileOverlay">
+
+<div class="modal">
+
+<button class="modal-close" id="closeProfileModal">
+✕
+</button>
+
+<h2>Update Profile</h2>
+
+<label>Full Name</label>
+<input type="text" value="">
+
+<label>Email</label>
+<input type="email" value="">
+
+<label>Phone Number</label>
+<input type="text" value="">
+
+<label>Address</label>
+<input type="text" value="">
+
+<button class="btn-save">
+Save Changes
+</button>
+
+</div>
+
+</div>
+<script>
+
+// ---------- Photo Popup ----------
+
+function openPhotoOption() {
+    document.getElementById("photoModal").classList.add("open");
+}
+
+function previewImage(event) {
+
+    const file = event.target.files[0];
+
+    if (file) {
+        document.getElementById("profileImage").src =
+        URL.createObjectURL(file);
+    }
+
+    document.getElementById("photoModal").classList.remove("open");
+}
+
+
+// Close Photo Popup when clicking outside
+
+document.getElementById("photoModal").addEventListener("click", function(e){
+
+    if(e.target === this){
+        this.classList.remove("open");
+    }
+
+});
+
+
+// ---------- Update Profile Popup ----------
+
+const overlay = document.getElementById("profileOverlay");
+
+document.getElementById("openUpdateProfile").addEventListener("click", function(){
+
+    overlay.classList.add("open");
+
+});
+
+
+document.getElementById("closeProfileModal").addEventListener("click", function(){
+
+    overlay.classList.remove("open");
+
+});
+
+
+overlay.addEventListener("click", function(e){
+
+    if(e.target === overlay){
+
+        overlay.classList.remove("open");
+
+    }
+
+});
+
+
+// ---------- Save Button ----------
+
+document.querySelector(".btn-save").addEventListener("click", function(){
+
+    alert("Profile Updated Successfully!");
+
+    overlay.classList.remove("open");
+
+});
+
+</script>
+
+</body>
+</html>

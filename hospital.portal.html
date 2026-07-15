@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Portal - Search Inventory</title>
+  <style>
+    :root {
+      --navy: #25477e;
+      --navy-dark: #1c3765;
+      --red: #d90429;
+      --red-dark: #c0201f;
+      --green-soft: #b6e2b8;
+      --green-dark: #14532d;
+      --yellow-badge: #f9d65c;
+      --amber: #e8b64c;
+      --blue-btn: #29b6f6;
+      --gold: #e6cf8b;
+      --ink: #111111;
+      --muted: #555555;
+      --line: #9aa3ad;
+      --bg: #ffffff;
+      --card-border: #8f9aa6;
+      --input-bg: #d4d4d4;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      background: #e9edf2;
+      color: var(--ink);
+    }
+
+    .phone {
+      width: 100%;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+    }
+
+    /* ---------- Top navbar ---------- */
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: #2e1212;
+      padding: 12px 32px;
+    }
+
+    .navbar .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+    }
+
+    .navbar .brand-name {
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    .navbar .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .nav-pill {
+      display: inline-block;
+      padding: 9px 28px;
+      border-radius: 999px;
+      background: #d4d4d4;
+      color: #111111;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .nav-pill.active {
+      background: #d97878;
+    }
+
+    /* ---------- Page header ---------- */
+
+    .page-header {
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 26px 20px 20px;
+      border-radius: 0 0 14px 14px;
+    }
+
+    .page-header h1 {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: 0.2px;
+    }
+
+    .page-header h1 .icon {
+      font-size: 26px;
+      vertical-align: -2px;
+      margin-right: 6px;
+    }
+
+    .page-header .subtitle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      font-size: 14px;
+      color: #d7e2f2;
+    }
+
+    .page-header .subtitle .dot {
+      display: inline-flex;
+      align-items: center;
+      margin: 0 10px;
+      font-size: 10px;
+      line-height: 1;
+      color: #d7e2f2;
+    }
+
+    /* ---------- Tab pills ---------- */
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 14px;
+      padding: 20px 24px 8px;
+      justify-content: center;
+    }
+
+    @media (min-width: 700px) {
+      .tabs {
+      justify-content: center;
+      }
+    }
+
+    .tab {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--card-border);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    /* ---------- Live inventory ---------- */
+
+    .inventory-section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 26px 24px 50px;
+      text-align: center;
+    }
+
+    .inventory-section h2 {
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    .inventory-section .section-subtitle {
+      font-size: 15px;
+      margin-top: 4px;
+      margin-bottom: 26px;
+    }
+
+    .group-select {
+      display: block;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto 20px;
+      border: none;
+      background: linear-gradient(180deg, #efefef 0%, var(--input-bg) 100%);
+      padding: 14px 20px;
+      font-size: 16px;
+      font-family: inherit;
+      color: var(--ink);
+      text-align: left;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='11'><path d='M1 1 L9 9 L17 1' stroke='%23555555' stroke-width='2' fill='none' stroke-linecap='round'/></svg>"), linear-gradient(180deg, #efefef 0%, #d4d4d4 100%);
+      background-repeat: no-repeat, no-repeat;
+      background-position: right 18px center, 0 0;
+      background-size: 18px 11px, 100% 100%;
+      padding-right: 52px;
+      cursor: pointer;
+    }
+
+    .district-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0;
+      margin-bottom: 40px;
+    }
+
+    .district-row .district-input {
+      width: 300px;
+      max-width: 100%;
+      border: none;
+      background: var(--input-bg);
+      padding: 13px 20px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--ink);
+    }
+
+    .district-row .district-input::placeholder {
+      color: #6f6a62;
+    }
+
+    .district-row .btn-search {
+      border: none;
+      background: var(--red-dark);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      font-family: inherit;
+      padding: 13px 30px;
+      cursor: pointer;
+    }
+
+    /* ---------- Group cards ---------- */
+
+    .group-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 40px 60px;
+      justify-items: center;
+    }
+
+    .group-card {
+      width: 100%;
+      max-width: 280px;
+      border: 3px solid var(--card-border);
+      border-radius: 28px;
+      background: #ffffff;
+      text-align: center;
+      padding: 30px 20px 26px;
+    }
+
+    .group-card .group {
+      font-size: 52px;
+      font-weight: 800;
+      color: var(--red);
+      line-height: 1.1;
+    }
+
+    .group-card .count {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .group-card .note {
+      font-size: 22px;
+      line-height: 1.3;
+    }
+
+    .group-card .flag {
+      font-size: 18px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .group-card .flag.expiring {
+      color: var(--amber);
+    }
+
+    .group-card.critical {
+      border-color: var(--red-dark);
+      border-width: 4px;
+    }
+
+    .group-card .flag.critical-low {
+      color: var(--red-dark);
+    }
+
+    /* ---------- Detailed stock catalog ---------- */
+
+    .catalog-section {
+      background: #d9d9d9;
+      padding-top: 30px;
+    }
+
+    .catalog-section h2 {
+      font-size: 32px;
+      font-weight: 800;
+      padding: 0 32px 24px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+    }
+
+    .table th:first-child,
+    .table td:first-child {
+      padding-left: 26px;
+    }
+
+    .table th:last-child,
+    .table td:last-child {
+      padding-right: 26px;
+    }
+
+    .table thead th {
+      background: var(--gold);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 12px 10px;
+      text-align: left;
+    }
+
+    .table tbody td {
+      padding: 14px 10px;
+      font-size: 14px;
+      vertical-align: middle;
+    }
+
+    .table tbody td.blood {
+      color: var(--red);
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .table tbody td.bags {
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .badge {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 4px 16px;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .badge.safe {
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .badge.expiring {
+      background: var(--yellow-badge);
+      color: var(--ink);
+    }
+
+    .badge.low {
+      background: var(--red-dark);
+      color: #ffffff;
+    }
+
+    .btn-request {
+      display: inline-block;
+      border: none;
+      border-radius: 6px;
+      background: var(--blue-btn);
+      color: #063a54;
+      font-size: 13px;
+      font-weight: 800;
+      font-family: inherit;
+      padding: 8px 20px;
+      cursor: pointer;
+      line-height: 1.2;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+<div class="phone">
+
+  <!-- Top navbar -->
+  <nav class="navbar">
+    <a class="brand" href="#">
+      <svg width="44" height="52" viewBox="0 0 44 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22 3 C22 3 6 24 6 35 C6 44 13 49 22 49 C31 49 38 44 38 35 C38 24 22 3 22 3 Z"
+              stroke="#e8271b" stroke-width="5" fill="none" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">LIFE LINK</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-pill" href="index.html">Home</a>
+      <a class="nav-pill" href="donor.portal.html">Donor</a>
+      <a class="nav-pill active" href="hospital.portal.html">Hospital</a>
+      <a class="nav-pill" href="administrator.dashboard.html">Admin</a>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="page-header">
+    <h1><span class="icon">🏥</span>Hospital portal</h1>
+    <p class="subtitle">
+      <span>Search live inventory</span><span class="dot">•</span><span>Submit blood requisitions</span><span class="dot">•</span><span>Track orders</span>
+    </p>
+  </header>
+
+  <!-- Tabs -->
+  <nav class="tabs">
+    <a class="tab active" href="hospital.portal.html">search inventory</a>
+    <a class="tab" href="submit.blood.requisition.html">New Request</a>
+    <a class="tab" href="track.html">Track Order</a>
+    <a class="tab" href="hospital.registration.html">Register Hospital</a>
+    <a class="tab" href="hospital.profile.html">Profile</a>
+    <a class="tab" href="sign.up.html">Logout</a>
+    </nav>
+
+  <!-- Live Blood Inventory -->
+  <section class="inventory-section">
+    <h2>Live Blood Inventory</h2>
+    <p class="section-subtitle">Real-time stock across all registered blood banks</p>
+
+    <select class="group-select" id="groupFilter">
+      <option value="">All Blood Groups</option>
+      <option value="A+">A+</option>
+      <option value="A-">A-</option>
+      <option value="B+">B+</option>
+      <option value="B-">B-</option>
+      <option value="AB+">AB+</option>
+      <option value="AB-">AB-</option>
+      <option value="O+">O+</option>
+      <option value="O-">O-</option>
+    </select>
+
+    <div class="district-row">
+      <input class="district-input" type="text" placeholder="Search by district...">
+      <button class="btn-search">🔍 Search</button>
+    </div>
+
+    <div class="group-grid" id="groupGrid">
+      <div class="group-card" data-group="A+">
+        <div class="group">A+</div>
+        <div class="count">142</div>
+        <div class="note">bags available</div>
+      </div>
+      <div class="group-card" data-group="A-">
+        <div class="group">A-</div>
+        <div class="count">38</div>
+        <div class="note">bags available</div>
+      </div>
+      <div class="group-card" data-group="B+">
+        <div class="group">B+</div>
+        <div class="count">215</div>
+        <div class="note">bags available</div>
+      </div>
+      <div class="group-card" data-group="B-">
+        <div class="group">B-</div>
+        <div class="count">22</div>
+        <div class="note">bags available</div>
+        <div class="flag expiring">⏰EXPIRING</div>
+      </div>
+      <div class="group-card" data-group="AB+">
+        <div class="group">AB+</div>
+        <div class="count">89</div>
+        <div class="note">bags available</div>
+      </div>
+      <div class="group-card critical" data-group="AB-">
+        <div class="group">AB-</div>
+        <div class="count">6</div>
+        <div class="note">bags available</div>
+        <div class="flag critical-low">⚠️CRITICAL LOW</div>
+      </div>
+      <div class="group-card" data-group="O+">
+        <div class="group">O+</div>
+        <div class="count">310</div>
+        <div class="note">bags available</div>
+      </div>
+      <div class="group-card critical" data-group="O-">
+        <div class="group">O-</div>
+        <div class="count">4</div>
+        <div class="note">bags available</div>
+        <div class="flag critical-low">⚠️CRITICAL LOW</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Detailed Stock Catalog -->
+  <section class="catalog-section">
+    <h2>Detailed Stock Catalog</h2>
+    <div class="table-wrap">
+      <table class="table" id="catalogTable">
+        <thead>
+          <tr>
+            <th>Stock ID</th>
+            <th>Blood Group</th>
+            <th>Component</th>
+            <th>Bags</th>
+            <th>Collected</th>
+            <th>Expiry</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-group="A-">
+            <td>STK-002</td>
+            <td class="blood">A-</td>
+            <td>Packed Red Cells</td>
+            <td class="bags">38</td>
+            <td>2026-05-28</td>
+            <td>2026-07-18</td>
+            <td><span class="badge safe">safe</span></td>
+            <td>
+             <a class="btn-request" href="submit.blood.requisition.html">Request</a>
+            </td>
+          </tr>
+          <tr data-group="B-">
+            <td>STK-004</td>
+            <td class="blood">B-</td>
+            <td>Platelets</td>
+            <td class="bags">22</td>
+            <td>2026-06-05</td>
+            <td>2026-06-12</td>
+            <td><span class="badge expiring">Expiring</span></td>
+            <td>
+             <a class="btn-request" href="submit.blood.requisition.html">Request</a>
+            </td>
+          </tr>
+          <tr data-group="AB+">
+            <td>STK-005</td>
+            <td class="blood">AB+</td>
+            <td>Whole blood</td>
+            <td class="bags">89</td>
+            <td>2026-05-15</td>
+            <td>2026-07-05</td>
+            <td><span class="badge safe">safe</span></td>
+             <td>
+             <a class="btn-request" href="submit.blood.requisition.html">Request</a>
+            </td>
+          </tr>
+          <tr data-group="AB-">
+            <td>STK-006</td>
+            <td class="blood">AB-</td>
+            <td>Packed Red Cells</td>
+            <td class="bags">6</td>
+            <td>2026-06-03</td>
+            <td>2026-07-24</td>
+            <td><span class="badge low">Low</span></td>
+             <td>
+             <a class="btn-request" href="submit.blood.requisition.html">Request</a>
+            </td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  document.getElementById('groupFilter').addEventListener('change', function () {
+    var selected = this.value;
+
+    document.querySelectorAll('#groupGrid .group-card').forEach(function (card) {
+      card.style.display = (!selected || card.dataset.group === selected) ? '' : 'none';
+    });
+
+    document.querySelectorAll('#catalogTable tbody tr').forEach(function (row) {
+      row.style.display = (!selected || row.dataset.group === selected) ? '' : 'none';
+    });
+  });
+</script>
+</body>
+</html>

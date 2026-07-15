@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrator Dashboard — Registered Hospitals</title>
+  <style>
+    :root {
+      --navy: #25477e;
+      --navy-dark: #1c3765;
+      --red: #e8402e;
+      --red-dark: #c0201f;
+      --green: #1f7a43;
+      --green-dark: #14532d;
+      --gold: #e6cf8b;
+      --yellow: #f9d65c;
+      --amber: #d8a712;
+      --blue-soft: #cfdff0;
+      --ink: #111111;
+      --bg: #ffffff;
+      --card-border: #8f9aa6;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      background: #e9edf2;
+      color: var(--ink);
+    }
+
+    .phone {
+      width: 100%;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+    }
+
+    /* ---------- Top navbar ---------- */
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: #2e1212;
+      padding: 12px 32px;
+    }
+
+    .navbar .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+    }
+
+    .navbar .brand-name {
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    .navbar .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .nav-pill {
+      display: inline-block;
+      padding: 9px 28px;
+      border-radius: 999px;
+      background: #d4d4d4;
+      color: #111111;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .nav-pill.active {
+      background: #d97878;
+    }
+
+    /* ---------- Page header ---------- */
+
+    .page-header {
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 26px 20px 20px;
+      border-radius: 0 0 14px 14px;
+    }
+
+    .page-header h1 {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: 0.2px;
+    }
+
+    .page-header h1 .icon {
+      font-size: 26px;
+      vertical-align: -2px;
+      margin-right: 6px;
+    }
+
+    .page-header .subtitle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      font-size: 14px;
+      color: #d7e2f2;
+    }
+
+    .page-header .subtitle .dot {
+      display: inline-flex;
+      align-items: center;
+      margin: 0 10px;
+      font-size: 10px;
+      line-height: 1;
+      color: #d7e2f2;
+    }
+
+    /* ---------- Tab pills ---------- */
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 14px;
+      padding: 20px 24px 8px;
+    }
+
+    @media (min-width: 700px) {
+      .tabs {
+        justify-content: center;
+      }
+    }
+
+    .tab {
+      display: inline-block;
+      padding: 8px 22px;
+      border-radius: 999px;
+      border: 1.5px solid var(--card-border);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    /* ---------- Hospitals section ---------- */
+
+    .hospitals {
+      padding: 34px 0 60px;
+    }
+
+    .hospitals h2 {
+      font-size: 28px;
+      font-weight: 800;
+      margin: 0 0 18px 40px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .table th:first-child,
+    .table td:first-child {
+      padding-left: 40px;
+    }
+
+    .table th:last-child,
+    .table td:last-child {
+      padding-right: 40px;
+    }
+
+    .table thead th {
+      background: var(--gold);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 14px 16px;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .table tbody td {
+      padding: 22px 16px;
+      font-size: 16px;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .table tbody td.wrap {
+      white-space: normal;
+      max-width: 220px;
+    }
+
+    /* ---------- Badges & buttons ---------- */
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .badge.verified {
+      background: #a9d9a0;
+      color: #14532d;
+    }
+
+    .badge.pending {
+      background: #fbe08a;
+      color: #d8a712;
+    }
+
+    .badge.deactivate {
+      background: #f2a3a3;
+      color: #e8271b;
+    }
+
+    .btn {
+      display: inline-block;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .btn.green { background: var(--green-dark); }
+  </style>
+</head>
+<body>
+<div class="phone">
+
+  <!-- Top navbar -->
+  <nav class="navbar">
+    <a class="brand" href="#">
+      <svg width="44" height="52" viewBox="0 0 44 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22 3 C22 3 6 24 6 35 C6 44 13 49 22 49 C31 49 38 44 38 35 C38 24 22 3 22 3 Z"
+              stroke="#e8271b" stroke-width="5" fill="none" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">LIFE LINK</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-pill" href="index.html">Home</a>
+      <a class="nav-pill" href="donor.portal.html">Donor</a>
+      <a class="nav-pill" href="hospital.portal.html">Hospital</a>
+      <a class="nav-pill active" href="administrator.dashboard.html">Admin</a>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="page-header">
+    <h1><span class="icon">🛡️</span>Administrator Dashboard</h1>
+    <p class="subtitle">
+      <span>Master control</span><span class="dot">•</span><span>Inventory</span><span class="dot">•</span><span>Donors</span><span class="dot">•</span><span>Hospitals</span><span class="dot">•</span><span>Requisitions</span>
+    </p>
+  </header>
+
+  <!-- Tabs -->
+  <nav class="tabs">
+    <a class="tab " href="administrator.dashboard.html">overview</a>
+    <a class="tab" href="blood.inventory.ledger.html">Inventory</a>
+    <a class="tab" href="register.donors.html">Donors</a>
+    <a class="tab" href="all.blood.requistions.html">Requests</a>
+    <a class="tab active" href="registered.hospital.html">Hospitals</a>
+    <a class="tab" href="administrator.profile.html">Profile</a>
+    <a class="tab" href="admin.login.html">Logout</a>
+  </nav>
+
+  <!-- Registered Hospitals -->
+  <section class="hospitals">
+    <h2>Registered Hospitals</h2>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Hospital</th>
+            <th>License</th>
+            <th>City</th>
+            <th>Contact</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>HSP-001</td>
+            <td class="wrap">Apollo Hospital Chennai</td>
+            <td>MCI/2019/APL</td>
+            <td>Chennai</td>
+            <td>044-2829 3333</td>
+            <td><span class="badge verified">✓Verified</span></td>
+            <td><span class="badge deactivate">Deactivate</span></td>
+          </tr>
+          <tr>
+            <td>HSP-002</td>
+            <td class="wrap">Kauvery Hospital</td>
+            <td>MCI/2017/KVR</td>
+            <td>Chennai</td>
+            <td>044-4000 6000</td>
+            <td><span class="badge verified">✓Verified</span></td>
+            <td><span class="badge deactivate">Deactivate</span></td>
+          </tr>
+          <tr>
+            <td>HSP-003</td>
+            <td class="wrap">MIOT International</td>
+            <td>MCI/2020/MIT</td>
+            <td>Chennai</td>
+            <td>044-4200 2288</td>
+            <td>
+            <span class="badge pending status">⏳Pending</span>
+            </td>
+            <td>
+            <button class="btn green" onclick="verifyHospital(this)">
+             Verify
+            </button>
+            </td>
+          </tr>
+          <tr>
+            <td>HSP-004</td>
+            <td class="wrap">Sri Ramachandra Medical</td>
+            <td>MCI/2015/SRC</td>
+            <td>Chennai</td>
+            <td>044-4592 8600</td>
+            <td>
+            <span class="badge pending status">⏳Pending</span>
+            </td>
+            <td>
+            <button class="btn green" onclick="verifyHospital(this)">
+             Verify
+            </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+<script>
+
+function verifyHospital(button){
+
+    // Same row
+    let row = button.parentElement.parentElement;
+
+    // Status badge
+    let status = row.querySelector(".status");
+
+    // Change Pending -> Verified
+    status.innerHTML = "✓ Verified";
+    status.classList.remove("pending");
+    status.classList.add("verified");
+
+// Change Verify button into same Deactivate badge
+button.outerHTML = '<span class="badge deactivate">Deactivate</span>';
+}
+
+</script>
+</body>
+</html>

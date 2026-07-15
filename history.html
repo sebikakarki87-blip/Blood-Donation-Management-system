@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Life Link - Donation History</title>
+  <style>
+    :root {
+      --maroon-bg: #2e1212;
+      --maroon-header: #6d0f0f;
+      --red: #d90429;
+      --red-dark: #c0201f;
+      --green-badge: #6fae8c;
+      --green-check: #1f7a43;
+      --ink: #111111;
+      --muted: #444444;
+      --card-bg: #b3b3b3;
+      --page-bg: #d9d9d9;
+      --tab-bg: #b3b3b3;
+      --row-bg: #d5d5d5;
+      --header-row-bg: #ececec;
+      --bg: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      background: var(--page-bg);
+      color: var(--ink);
+    }
+
+    .phone {
+      width: 100%;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--page-bg);
+    }
+
+    /* ---------- Top navbar ---------- */
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: var(--maroon-bg);
+      padding: 12px 32px;
+    }
+
+    .navbar .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+    }
+
+    .navbar .brand-name {
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    .navbar .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .nav-pill {
+      display: inline-block;
+      padding: 9px 28px;
+      border-radius: 999px;
+      background: #d4d4d4;
+      color: #111111;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .nav-pill.active {
+      background: #d97878;
+    }
+
+    /* ---------- Page header ---------- */
+
+    .page-header {
+      background: var(--maroon-header);
+      color: #ffffff;
+      padding: 30px 40px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .page-header .drop-icon svg {
+      width: 56px;
+      height: 66px;
+      display: block;
+    }
+
+    .page-header h1 {
+      font-size: 34px;
+      font-weight: 800;
+    }
+
+    .page-header .subtitle {
+      font-size: 16px;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* ---------- Tab pills ---------- */
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding: 34px 40px 10px;
+    }
+
+    .tab {
+      display: inline-block;
+      padding: 14px 30px;
+      border-radius: 999px;
+      background: var(--tab-bg);
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    /* ---------- History section ---------- */
+
+    .history-section {
+      background: #e4e4e4;
+      margin: 30px 24px 50px;
+      border-radius: 10px;
+      padding: 30px 40px 40px;
+    }
+
+    .history-section h2 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 28px;
+    }
+
+    /* ---------- Donation card ---------- */
+
+    .donation-card {
+      background: var(--card-bg);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .donation-card .card-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 26px 32px;
+    }
+
+    .donation-card .card-title h3 {
+      font-size: 26px;
+      font-weight: 400;
+    }
+
+    .donation-card .card-title .bg-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--red-dark);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .table th:first-child,
+    .table td:first-child {
+      padding-left: 32px;
+    }
+
+    .table th:last-child,
+    .table td:last-child {
+      padding-right: 32px;
+    }
+
+    .table thead th {
+      background: var(--header-row-bg);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 16px 12px;
+      text-align: left;
+    }
+
+    .table tbody tr {
+      background: var(--row-bg);
+      border-bottom: 1px solid #b8b8b8;
+    }
+
+    .table tbody td {
+      padding: 22px 12px;
+      font-size: 16px;
+      vertical-align: middle;
+    }
+
+    .status-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    .status-check {
+      color: var(--green-check);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .badge.cleared {
+      display: inline-block;
+      background: var(--green-badge);
+      color: #123d24;
+      border-radius: 999px;
+      padding: 6px 22px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 760px) {
+      .history-section {
+        padding: 24px 16px 30px;
+        margin: 24px 12px 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="phone">
+
+  <!-- Top navbar -->
+  <nav class="navbar">
+    <a class="brand" href="#">
+      <svg width="44" height="52" viewBox="0 0 44 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22 3 C22 3 6 24 6 35 C6 44 13 49 22 49 C31 49 38 44 38 35 C38 24 22 3 22 3 Z"
+              stroke="#e8271b" stroke-width="5" fill="none" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">LIFE LINK</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-pill " href="index.html">Home</a>
+      <a class="nav-pill active" href="donor.portal.html">Donor</a>
+      <a class="nav-pill" href="hospital.portal.html">Hospital</a>
+      <a class="nav-pill" href="administrator.dashboard.html">Admin</a>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="page-header">
+    <div class="drop-icon">
+      <svg viewBox="0 0 44 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22 3 C22 3 6 24 6 35 C6 44 13 49 22 49 C31 49 38 44 38 35 C38 24 22 3 22 3 Z"
+              stroke="#d94b4b" stroke-width="4" fill="none" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div>
+      <h1>Donor Portal</h1>
+      <p class="subtitle">Register , log donations , and track your eligibility status</p>
+    </div>
+  </header>
+
+  <!-- Tabs -->
+  <nav class="tabs">
+    <a class="tab" href="donor.account.html">Register</a>
+    <a class="tab" href="donor.portal.html">My Dashboard</a>
+    <a class="tab active" href="history.html">History</a>
+    <a class="tab" href="donor.profile.html">Profile</a>
+    <a class="tab" href="login.html">Logout</a>
+  </nav>
+
+  <!-- History -->
+  <section class="history-section">
+    <h2>History</h2>
+
+    <div class="donation-card">
+      <div class="card-title">
+        <h3>Donation History &nbsp;- Abisha Khanal</h3>
+        <span class="bg-value">O+</span>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Date</th>
+              <th>Location</th>
+              <th>Volume</th>
+              <th>Medical Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>DON-001</td>
+              <td>18 Mar 2026</td>
+              <td>Red Cross camp, Damak</td>
+              <td>300 mL</td>
+              <td>
+                <div class="status-cell">
+                  <span class="status-check">✔</span>
+                  <span class="badge cleared">Cleared</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>DON-002</td>
+              <td>12 Dec 2025</td>
+              <td>Red Cross camp, Damak</td>
+              <td>300 mL</td>
+              <td>
+                <div class="status-cell">
+                  <span class="status-check">✔</span>
+                  <span class="badge cleared">Cleared</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>DON-003</td>
+              <td>9 Oct 2025</td>
+              <td>Red Cross camp, Damak</td>
+              <td>300 mL</td>
+              <td>
+                <div class="status-cell">
+                  <span class="status-check">✔</span>
+                  <span class="badge cleared">Cleared</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>DON-004</td>
+              <td>3 Jun 2025</td>
+              <td>Red Cross camp, Damak</td>
+              <td>300 mL</td>
+              <td>
+                <div class="status-cell">
+                  <span class="status-check">✔</span>
+                  <span class="badge cleared">Cleared</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>DON-005</td>
+              <td>18 Mar 2025</td>
+              <td>Red Cross camp, Damak</td>
+              <td>300 mL</td>
+              <td>
+                <div class="status-cell">
+                  <span class="status-check">✔</span>
+                  <span class="badge cleared">Cleared</span>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrator Dashboard - Donors</title>
+  <style>
+    :root {
+      --navy: #25477e;
+      --navy-dark: #1c3765;
+      --red: #e8402e;
+      --red-dark: #c0201f;
+      --red-soft: #f4a3a3;
+      --green: #1f7a43;
+      --green-dark: #14532d;
+      --green-soft: #b6e2b8;
+      --gold: #e6cf8b;
+      --gold-soft: #f3e6bd;
+      --blue-soft: #cfdff0;
+      --ink: #111111;
+      --muted: #555555;
+      --line: #9aa3ad;
+      --bg: #ffffff;
+      --card-border: #8f9aa6;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      background: #e9edf2;
+      color: var(--ink);
+    }
+
+    .phone {
+      width: 100%;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+    }
+
+    /* ---------- Top navbar ---------- */
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: #2e1212;
+      padding: 12px 32px;
+    }
+
+    .navbar .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+    }
+
+    .navbar .brand-name {
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    .navbar .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .nav-pill {
+      display: inline-block;
+      padding: 9px 28px;
+      border-radius: 999px;
+      background: #d4d4d4;
+      color: #111111;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .nav-pill.active {
+      background: #d97878;
+    }
+
+    /* ---------- Page header ---------- */
+
+    .page-header {
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 26px 20px 20px;
+      border-radius: 0 0 14px 14px;
+    }
+
+    .page-header h1 {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: 0.2px;
+    }
+
+    .page-header h1 .icon {
+      font-size: 26px;
+      vertical-align: -2px;
+      margin-right: 6px;
+    }
+
+    .page-header .subtitle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      font-size: 14px;
+      color: #d7e2f2;
+    }
+
+    .page-header .subtitle .dot {
+      display: inline-flex;
+      align-items: center;
+      margin: 0 10px;
+      font-size: 10px;
+      line-height: 1;
+      color: #d7e2f2;
+    }
+
+    /* ---------- Tab pills ---------- */
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 14px;
+      padding: 20px 24px 8px;
+    }
+
+    @media (min-width: 700px) {
+      .tabs {
+        justify-content: center;
+      }
+    }
+
+    .tab {
+      display: inline-block;
+      padding: 8px 22px;
+      border-radius: 999px;
+      border: 1.5px solid var(--card-border);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    /* ---------- Section head (title + search) ---------- */
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 34px 40px 18px;
+    }
+
+    .section-head h2 {
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    .search-box {
+      border: none;
+      background: #d9d9d9;
+      padding: 14px 22px;
+      font-size: 14px;
+      color: var(--ink);
+      min-width: 300px;
+      font-family: inherit;
+    }
+
+    .search-box::placeholder {
+      color: #333333;
+    }
+
+    /* ---------- Table ---------- */
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .table th:first-child,
+    .table td:first-child {
+      padding-left: 40px;
+    }
+
+    .table th:last-child,
+    .table td:last-child {
+      padding-right: 40px;
+    }
+
+    .table thead th {
+      background: var(--gold);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 12px 16px;
+      text-align: left;
+    }
+
+    .table tbody td {
+      padding: 20px 16px;
+      font-size: 16px;
+      vertical-align: middle;
+    }
+
+    /* ---------- Badges ---------- */
+
+    .badge {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 6px 18px;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .badge.blood {
+      background: var(--red);
+      color: #ffffff;
+      min-width: 62px;
+    }
+
+    .badge.eligible {
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .badge.waiting {
+      background: var(--red-soft);
+      color: var(--red-dark);
+    }
+
+    .badge.status-active {
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .btn-deactivate {
+      display: inline-block;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 24px;
+      font-size: 14px;
+      font-weight: 800;
+      background: var(--red-soft);
+      color: var(--red-dark);
+      cursor: pointer;
+      line-height: 1.2;
+    }
+
+    .bottom-pad {
+      padding-bottom: 50px;
+    }
+  </style>
+</head>
+<body>
+<div class="phone">
+
+  <!-- Top navbar -->
+  <nav class="navbar">
+    <a class="brand" href="#">
+      <svg width="44" height="52" viewBox="0 0 44 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22 3 C22 3 6 24 6 35 C6 44 13 49 22 49 C31 49 38 44 38 35 C38 24 22 3 22 3 Z"
+              stroke="#e8271b" stroke-width="5" fill="none" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">LIFE LINK</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-pill" href="index.html">Home</a>
+      <a class="nav-pill" href="donor.portal.html">Donor</a>
+      <a class="nav-pill" href="hospital.portal.html">Hospital</a>
+      <a class="nav-pill active" href="administrator.dashboard.html">Admin</a>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="page-header">
+    <h1><span class="icon">🛡️</span>Administrator Dashboard</h1>
+    <p class="subtitle">
+      <span>Master control</span><span class="dot">•</span><span>Inventory</span><span class="dot">•</span><span>Donors</span><span class="dot">•</span><span>Hospitals</span><span class="dot">•</span><span>Requisitions</span>
+    </p>
+  </header>
+
+  <!-- Tabs -->
+  <nav class="tabs">
+    <a class="tab" href="administrator.dashboard.html">overview</a>
+    <a class="tab" href="blood.inventory.ledger.html">Inventory</a>
+    <a class="tab active" href="register.donors.html">Donors</a>
+    <a class="tab" href="all.blood.requistions.html">Requests</a>
+    <a class="tab" href="registered.hospital.html">Hospitals</a>
+    <a class="tab" href="administrator.profile.html">Profile</a>
+    <a class="tab" href="admin.login.html">Logout</a>
+  </nav>
+
+  <!-- Register Donors -->
+  <div class="section-head">
+    <h2>Register Donors</h2>
+    <input class="search-box" id="donorSearch" type="text" placeholder="Search by name or blood group">
+  </div>
+
+  <table class="table" id="donorTable">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Blood Group</th>
+        <th>City</th>
+        <th>Last Donation</th>
+        <th>Eligibilty</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>DNR-001</td>
+        <td>Abisha Raj</td>
+        <td><span class="badge blood">B+</span></td>
+        <td>Chennai</td>
+        <td>2026-04-26</td>
+        <td><span class="badge waiting">waiting</span></td>
+        <td><span class="badge status-active">Active</span></td>
+        <td><button class="btn-deactivate">Deactivate</button></td>
+      </tr>
+      <tr>
+        <td>DNR-002</td>
+        <td>Ravi Kumar</td>
+        <td><span class="badge blood">O+</span></td>
+        <td>Adyar</td>
+        <td>2025-12-10</td>
+        <td><span class="badge eligible">Eligible</span></td>
+        <td><span class="badge status-active">Active</span></td>
+        <td><button class="btn-deactivate">Deactivate</button></td>
+      </tr>
+      <tr>
+        <td>DNR-003</td>
+        <td>Priya S.</td>
+        <td><span class="badge blood">A+</span></td>
+        <td>Tambaram</td>
+        <td>2026-01-05</td>
+        <td><span class="badge eligible">Eligible</span></td>
+        <td><span class="badge status-active">Active</span></td>
+        <td><button class="btn-deactivate">Deactivate</button></td>
+      </tr>
+      <tr>
+        <td>DNR-004</td>
+        <td>Mohan Das</td>
+        <td><span class="badge blood">AB+</span></td>
+        <td>Velachery</td>
+        <td>2026-05-30</td>
+        <td><span class="badge waiting">waiting</span></td>
+        <td><span class="badge status-active">Active</span></td>
+        <td><button class="btn-deactivate">Deactivate</button></td>
+      </tr>
+      <tr>
+        <td>DNR-005</td>
+        <td>Sunita Rai</td>
+        <td><span class="badge blood">O-</span></td>
+        <td>Perambur</td>
+        <td>2025-11-20</td>
+        <td><span class="badge eligible">Eligible</span></td>
+        <td><span class="badge status-active">Active</span></td>
+        <td><button class="btn-deactivate">Deactivate</button></td>
+      </tr>
+      <tr>
+        <td>DNR-006</td>
+        <td>Karthik M.</td>
+        <td><span class="badge blood">B-</span></td>
+        <td>Chrompet</td>
+        <td>2026-03-14</td>
+        <td><span class="badge eligible">Eligible</span></td>
+        <td><span class="badge status-active">Active</span></td>
+        <td><button class="btn-deactivate">Deactivate</button></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="bottom-pad"></div>
+
+</div>
+
+<script>
+  document.getElementById('donorSearch').addEventListener('input', function () {
+    var query = this.value.trim().toLowerCase();
+    var rows = document.querySelectorAll('#donorTable tbody tr');
+    rows.forEach(function (row) {
+      var name = row.cells[1].textContent.toLowerCase();
+      var group = row.cells[2].textContent.trim().toLowerCase();
+      row.style.display = (name.includes(query) || group.includes(query)) ? '' : 'none';
+    });
+  });
+</script>
+</body>
+</html>

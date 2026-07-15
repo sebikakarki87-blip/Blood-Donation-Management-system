@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Life Link - Donor Registration</title>
+  <style>
+    :root {
+      --maroon-bg: #2e1212;
+      --maroon-header: #6d0f0f;
+      --red: #d90429;
+      --red-dark: #7f1010;
+      --ink: #111111;
+      --muted: #444444;
+      --tab-bg: #b3b3b3;
+      --page-bg: #d9d9d9;
+      --form-bg: #f2eeeb;
+      --input-bg: #d9d9d9;
+      --side-bg: #d9d9d9;
+      --card-bg:#b3b3b3;
+
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      background: var(--page-bg);
+      color: var(--ink);
+    }
+
+    .phone {
+      width: 100%;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--page-bg);
+    }
+
+    /* ---------- Top navbar ---------- */
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: var(--maroon-bg);
+      padding: 12px 32px;
+    }
+
+    .navbar .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+    }
+
+    .navbar .brand-name {
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    .navbar .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .nav-pill {
+      display: inline-block;
+      padding: 9px 28px;
+      border-radius: 999px;
+      background: #d4d4d4;
+      color: #111111;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .nav-pill.active {
+      background: #d97878;
+    }
+
+    /* ---------- Page header ---------- */
+
+    .page-header {
+      background: var(--maroon-header);
+      color: #ffffff;
+      padding: 30px 40px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .page-header .drop-icon svg {
+      width: 56px;
+      height: 66px;
+      display: block;
+    }
+
+    .page-header h1 {
+      font-size: 34px;
+      font-weight: 800;
+    }
+
+    .page-header .subtitle {
+      font-size: 16px;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* ---------- Tab pills ---------- */
+      .tabs-band {
+      background: #f2f2f2;
+      padding: 34px 40px;
+      }
+    
+    .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    justify-content: center;
+    }
+
+    .tab {
+      display: inline-block;
+      padding: 14px 30px;
+      border-radius: 999px;
+      background: var(--tab-bg);
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    /* ---------- Registration section ---------- */
+
+    .reg-section {
+      background: var(--form-bg);
+      padding: 60px 90px 70px;
+      display: flex;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .reg-main {
+      flex: 2;
+      min-width: 320px;
+    }
+
+    .reg-main h2 {
+      font-size: 36px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .reg-main .form-subtitle {
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      margin-top: 8px;
+      margin-bottom: 46px;
+    }
+
+    .field {
+      margin-bottom: 30px;
+    }
+
+    .field-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px 40px;
+      margin-bottom: 30px;
+    }
+
+    .field-row .field {
+      flex: 1;
+      min-width: 220px;
+      margin-bottom: 0;
+    }
+
+    .field label {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      border: none;
+      background: var(--input-bg);
+      padding: 14px 16px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--ink);
+    }
+
+    .field input::placeholder {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .field select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='14'><path d='M1 1 L11 13 L21 1 Z' fill='%23111111'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 18px center;
+      padding-right: 50px;
+      cursor: pointer;
+      color: #6b6b6b;
+    }
+
+    .btn-create {
+      display: block;
+      width: 100%;
+      border: none;
+      background: var(--red-dark);
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 800;
+      font-family: inherit;
+      padding: 18px;
+      margin-top: 14px;
+      cursor: pointer;
+    }
+
+    /* ---------- Eligibility sidebar ---------- */
+
+    .reg-side {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .eligibility-box {
+      background: var(--side-bg);
+      border-radius: 6px;
+      padding: 30px 32px 36px;
+    }
+
+    .eligibility-box h3 {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .eligibility-box .intro {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 30px;
+    }
+
+    .eligibility-box ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .eligibility-box li {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .eligibility-box li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+    }
+
+    @media (max-width: 900px) {
+      .reg-section {
+        padding: 40px 24px 50px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="phone">
+
+  <!-- Top navbar -->
+  <nav class="navbar">
+    <a class="brand" href="#">
+      <svg width="44" height="52" viewBox="0 0 44 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22 3 C22 3 6 24 6 35 C6 44 13 49 22 49 C31 49 38 44 38 35 C38 24 22 3 22 3 Z"
+              stroke="#e8271b" stroke-width="5" fill="none" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">LIFE LINK</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-pill " href="index.html">Home</a>
+      <a class="nav-pill active" href="donor.portal.html">Donor</a>
+      <a class="nav-pill" href="hospital.portal.html">Hospital</a>
+      <a class="nav-pill" href="administrator.dashboard.html">Admin</a>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="page-header">
+    <div class="drop-icon">
+      <svg viewBox="0 0 44 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22 3 C22 3 6 24 6 35 C6 44 13 49 22 49 C31 49 38 44 38 35 C38 24 22 3 22 3 Z"
+              stroke="#d94b4b" stroke-width="4" fill="none" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div>
+      <h1>Donor Portal</h1>
+      <p class="subtitle">Register , log donations , and track your eligibility status</p>
+    </div>
+  </header>
+
+  <!-- Tabs -->
+  <div class="tabs-band">
+    <nav class="tabs">
+      <a class="tab active" href="donor.account.html">Register</a>
+      <a class="tab" href="donor.portal.html">My Dashboard</a>
+      <a class="tab" href="history.html">History</a>
+      <a class="tab" href="donor.profile.html">Profile</a>
+      <a class="tab" href="login.html">Logout</a>
+    </nav>
+  </div>
+
+  <!-- Registration -->
+  <section class="reg-section">
+    <div class="reg-main">
+      <h2>Create Donor Account</h2>
+      <p class="form-subtitle">Fill in your details to join the donor registry</p>
+
+      <form>
+        <div class="field-row">
+          <div class="field">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName">
+          </div>
+          <div class="field">
+            <label for="lastName">Last name</label>
+            <input type="text" id="lastName">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="dob">Date of birth</label>
+            <input type="date" id="dob">
+          </div>
+          <div class="field">
+            <label for="bloodGroup">Blood Group</label>
+            <select id="bloodGroup">
+              <option value="" selected>Select</option>
+              <option>A+</option>
+              <option>A-</option>
+              <option>B+</option>
+              <option>B-</option>
+              <option>AB+</option>
+              <option>AB-</option>
+              <option>O+</option>
+              <option>O-</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" placeholder="10 digit number">
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="abc@gmail.com">
+        </div>
+
+        <div class="field">
+          <label for="city">City/ District</label>
+          <input type="text" id="city">
+        </div>
+
+        <div class="field">
+          <label for="lastDonation">Last Donation Date(Leave blank if never donated)</label>
+          <input type="date" id="lastDonation">
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Minimun 8 characters" minlength="8">
+        </div>
+
+        <button type="submit" class="btn-create">Create Account</button>
+      </form>
+    </div>
+
+    <aside class="reg-side">
+      <div class="eligibility-box">
+        <h3>Eligibility Requirements</h3>
+        <p class="intro">To be eligible to donate blood, you must :</p>
+        <ul>
+          <li>Be at least 18 years old</li>
+          <li>Weigh at least 50 kg</li>
+          <li>Be in good general health</li>
+          <li>Wait 90 days since last donation</li>
+          <li>No recent illness or medication</li>
+        </ul>
+      </div>
+    </aside>
+  </section>
+
+</div>
+</body>
+</html>

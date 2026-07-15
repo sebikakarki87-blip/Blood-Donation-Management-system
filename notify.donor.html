@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notify Donors</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.notification{
+    width:550px;
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 8px 20px rgba(0,0,0,.2);
+    border-left:8px solid #d32f2f;
+    position:relative;
+}
+
+/* Close Icon */
+.close-btn{
+    position:absolute;
+    top:15px;
+    right:20px;
+    text-decoration:none;
+    font-size:30px;
+    color:#777;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.close-btn:hover{
+    color:#d32f2f;
+}
+
+h2{
+    color:#d32f2f;
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.info{
+    margin-bottom:18px;
+    font-size:17px;
+}
+
+.message{
+    background:#fff4f4;
+    padding:18px;
+    border-radius:8px;
+    line-height:1.8;
+    border:1px solid #ffcaca;
+    margin-top:10px;
+}
+
+.send-btn{
+    width:100%;
+    margin-top:25px;
+    padding:14px;
+    background:#d32f2f;
+    color:white;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.send-btn:hover{
+    background:#b71c1c;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="notification">
+
+    <a href="administrator.dashboard.html" class="close-btn">&times;</a>
+
+<h2>🔔 Blood Donation Alert</h2>
+
+<div class="info">
+<strong>Blood Group Required :</strong>
+<span id="bloodGroup"></span>
+</div>
+
+<div class="message" id="message"></div>
+
+<button class="send-btn" onclick="sendNotification()">
+    Send Notification
+</button>
+
+</div>
+<script>
+
+// Get blood group from URL
+const params = new URLSearchParams(window.location.search);
+const group = params.get("group") || "Unknown";
+
+// Show Blood Group
+document.getElementById("bloodGroup").textContent = group;
+
+//  NotifyMessage
+document.getElementById("message").innerHTML = `
+Dear <b>${group}</b> Donor,<br><br>
+
+A patient is in <b>critical condition</b> and urgently requires
+<b>${group}</b> blood.
+
+If you are healthy and eligible, please visit the nearest blood bank
+or hospital immediately.
+
+Your donation can save a life.
+
+Thank you for your support ❤️
+`;
+
+function sendNotification(){
+
+    alert(
+        "✅ Notification Sent Successfully!\n\n" +
+        "Blood Group : " + group + "\n\n" +
+        "Notification has been sent to all eligible " + group + " donors."
+    );
+
+    // return to dashboard 
+    window.location.href = "administrator.dashboard.html";
+
+}
+
+</script>
+
+</body>
+</html>

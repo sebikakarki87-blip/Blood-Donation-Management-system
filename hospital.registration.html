@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Portal - Register Hospital</title>
+  <style>
+    :root {
+      --navy: #25477e;
+      --navy-dark: #1c3765;
+      --red: #d90429;
+      --red-dark: #c0201f;
+      --maroon: #7f1010;
+      --ink: #111111;
+      --muted: #555555;
+      --line: #9aa3ad;
+      --bg: #ffffff;
+      --card-border: #8f9aa6;
+      --form-bg: #f0eeec;
+      --input-bg: #d4d4d4;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      background: #e9edf2;
+      color: var(--ink);
+    }
+
+    .phone {
+      width: 100%;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+    }
+
+    /* ---------- Top navbar ---------- */
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: #2e1212;
+      padding: 12px 32px;
+    }
+
+    .navbar .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+    }
+
+    .navbar .brand-name {
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    .navbar .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .nav-pill {
+      display: inline-block;
+      padding: 9px 28px;
+      border-radius: 999px;
+      background: #d4d4d4;
+      color: #111111;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .nav-pill.active {
+      background: #d97878;
+    }
+
+    /* ---------- Page header ---------- */
+
+    .page-header {
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 26px 20px 20px;
+      border-radius: 0 0 14px 14px;
+    }
+
+    .page-header h1 {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: 0.2px;
+    }
+
+    .page-header h1 .icon {
+      font-size: 26px;
+      vertical-align: -2px;
+      margin-right: 6px;
+    }
+
+    .page-header .subtitle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      font-size: 14px;
+      color: #d7e2f2;
+    }
+
+    .page-header .subtitle .dot {
+      display: inline-flex;
+      align-items: center;
+      margin: 0 10px;
+      font-size: 10px;
+      line-height: 1;
+      color: #d7e2f2;
+    }
+
+    /* ---------- Tab pills ---------- */
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 14px;
+      padding: 20px 24px 8px;
+    }
+
+    @media (min-width: 700px) {
+      .tabs {
+        justify-content: center;
+      }
+    }
+
+    .tab {
+      display: inline-block;
+      padding: 8px 22px;
+      border-radius: 999px;
+      border: 1.5px solid var(--card-border);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    /* ---------- Registration form ---------- */
+
+    .form-card {
+      background: var(--form-bg);
+      max-width: 1000px;
+      margin: 40px auto 60px;
+      padding: 50px 90px 60px;
+    }
+
+    .form-card h2 {
+      font-size: 30px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .form-card .form-subtitle {
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      margin-top: 6px;
+      margin-bottom: 44px;
+    }
+
+    .field {
+      margin-bottom: 30px;
+    }
+
+    .field-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px 60px;
+      margin-bottom: 30px;
+    }
+
+    .field-row .field {
+      flex: 1;
+      min-width: 240px;
+      margin-bottom: 0;
+    }
+
+    .field label {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .field input {
+      width: 100%;
+      border: none;
+      background: var(--input-bg);
+      padding: 14px 16px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--ink);
+    }
+
+    .field input::placeholder {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .field input.center-placeholder::placeholder {
+      text-align: center;
+    }
+
+    .btn-register {
+      display: block;
+      width: 100%;
+      border: none;
+      background: var(--maroon);
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 800;
+      font-family: inherit;
+      padding: 18px;
+      margin-top: 14px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 760px) {
+      .form-card {
+        margin: 30px 16px 40px;
+        padding: 36px 24px 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="phone">
+
+  <!-- Top navbar -->
+  <nav class="navbar">
+    <a class="brand" href="#">
+      <svg width="44" height="52" viewBox="0 0 44 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22 3 C22 3 6 24 6 35 C6 44 13 49 22 49 C31 49 38 44 38 35 C38 24 22 3 22 3 Z"
+              stroke="#e8271b" stroke-width="5" fill="none" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">LIFE LINK</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-pill" href="index.html">Home</a>
+      <a class="nav-pill" href="donor.portal.html">Donor</a>
+      <a class="nav-pill active" href="hospital.portal.html">Hospital</a>
+      <a class="nav-pill" href="administrator.dashboard.html">Admin</a>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="page-header">
+    <h1><span class="icon">🏥</span>Hospital portal</h1>
+    <p class="subtitle">
+      <span>Search live inventory</span><span class="dot">•</span><span>Submit blood requisitions</span><span class="dot">•</span><span>Track orders</span>
+    </p>
+  </header>
+
+  <!-- Tabs -->
+  <nav class="tabs">
+    <a class="tab" href="hospital.portal.html">search inventory</a>
+    <a class="tab" href="submit.blood.requisition.html">New Request</a>
+    <a class="tab" href="track.html">Track Order</a>
+    <a class="tab active" href="hospital.registration.html">Register Hospital</a>
+    <a class="tab" href="hospital.profile.html">Profile</a>
+    <a class="tab" href="sign.up.html">Logout</a>
+  </nav>
+
+  <!-- Hospital Registration -->
+  <section class="form-card">
+    <h2>Hospital Registration</h2>
+    <p class="form-subtitle">Register your institution to access live inventory</p>
+
+    <form>
+      <div class="field">
+        <label for="hospitalName">Hospital Name</label>
+        <input type="text" id="hospitalName">
+      </div>
+
+      <div class="field">
+        <label for="license">License</label>
+        <input type="text" id="license">
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="abc@gmail.com">
+        </div>
+        <div class="field">
+          <label for="phone">Office Phone</label>
+          <input type="tel" id="phone" class="center-placeholder" placeholder="xxxxxxxxxx">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="district">District / City</label>
+        <input type="text" id="district">
+      </div>
+
+      <div class="field">
+        <label for="address">Full Address</label>
+        <input type="text" id="address">
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" class="center-placeholder" placeholder="Minimun 8 Characters" minlength="8">
+      </div>
+
+      <button type="submit" class="btn-register">Register</button>
+    </form>
+  </section>
+
+</div>
+</body>
+</html>

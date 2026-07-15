@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Life Link - Donor Portal</title>
+  <style>
+    :root {
+      --maroon-bg: #2e1212;
+      --maroon-header: #6d0f0f;
+      --red: #d90429;
+      --red-dark: #c0201f;
+      --green-banner: #7f9e7a;
+      --ink: #111111;
+      --muted: #444444;
+      --card-bg: #b3b3b3;
+      --page-bg: #d9d9d9;
+      --tab-bg: #b3b3b3;
+      --bg: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      background: var(--page-bg);
+      color: var(--ink);
+    }
+
+    .phone {
+      width: 100%;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--page-bg);
+    }
+
+    /* ---------- Top navbar ---------- */
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: var(--maroon-bg);
+      padding: 12px 32px;
+    }
+
+    .navbar .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+    }
+
+    .navbar .brand-name {
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    .navbar .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .nav-pill {
+      display: inline-block;
+      padding: 9px 28px;
+      border-radius: 999px;
+      background: #d4d4d4;
+      color: #111111;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .nav-pill.active {
+      background: #d97878;
+    }
+
+    /* ---------- Page header ---------- */
+
+    .page-header {
+      background: var(--maroon-header);
+      color: #ffffff;
+      padding: 30px 40px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .page-header .drop-icon svg {
+      width: 56px;
+      height: 66px;
+      display: block;
+    }
+
+    .page-header h1 {
+      font-size: 34px;
+      font-weight: 800;
+    }
+
+    .page-header .subtitle {
+      font-size: 16px;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* ---------- Tab pills ---------- */
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding: 34px 40px 10px;
+    }
+
+    .tab {
+      display: inline-block;
+      padding: 14px 30px;
+      border-radius: 999px;
+      background: var(--tab-bg);
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    /* ---------- Welcome banner ---------- */
+
+    .welcome-banner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: var(--green-banner);
+      color: #ffffff;
+      border-radius: 14px;
+      margin: 30px 40px;
+      padding: 22px 30px;
+      font-size: 19px;
+    }
+
+    .welcome-banner .avatar {
+      font-size: 26px;
+    }
+
+    .welcome-banner strong {
+      font-weight: 800;
+    }
+
+    .welcome-banner .bg-label {
+      margin-left: auto;
+      font-weight: 400;
+    }
+
+    .welcome-banner .bg-value {
+      color: #8f1010;
+      font-weight: 800;
+      margin-left: 8px;
+    }
+
+    /* ---------- Stat cards ---------- */
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 24px;
+      margin: 0 40px 34px;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    .stat-card .stat-value {
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .stat-card .stat-label {
+      font-size: 17px;
+      color: var(--ink);
+    }
+
+    /* ---------- Eligibility Countdown ---------- */
+
+    .eligibility-card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      margin: 0 40px 34px;
+      padding: 30px 34px 36px;
+    }
+
+    .eligibility-card h2 {
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .eligibility-card .dates {
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      background: #e3e3e3;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 35%;
+      background: var(--red-dark);
+      border-radius: 999px;
+    }
+
+    .eligibility-card .note {
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    /* ---------- Quick Actions ---------- */
+
+    .quick-actions {
+      background: var(--card-bg);
+      border-radius: 14px;
+      margin: 0 40px 50px;
+      padding: 30px 34px 36px;
+    }
+
+    .quick-actions h2 {
+      font-size: 30px;
+      font-weight: 400;
+      margin-bottom: 20px;
+    }
+
+    .quick-actions .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .quick-actions .action-btn {
+      flex: 1;
+      min-width: 200px;
+      background: #a8a8a8;
+      border: none;
+      border-radius: 8px;
+      padding: 18px;
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--ink);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* ---------- Update Profile modal ---------- */
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fdfcf8;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 34px 44px 40px;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 22px;
+      right: 26px;
+      border: none;
+      background: none;
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--ink);
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal h3 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 26px;
+    }
+
+    .modal .field {
+      margin-bottom: 22px;
+    }
+
+    .modal label {
+      display: block;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .modal input {
+      width: 100%;
+      border: 1px solid #d8d3c8;
+      border-radius: 8px;
+      background: #fdfcf8;
+      padding: 15px 18px;
+      font-size: 16px;
+      font-family: inherit;
+      color: var(--ink);
+    }
+
+    .btn-save {
+      display: block;
+      width: 100%;
+      border: none;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #e0392c 0%, #c0201f 100%);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 800;
+      font-family: inherit;
+      padding: 16px;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+<div class="phone">
+
+  <!-- Top navbar -->
+  <nav class="navbar">
+    <a class="brand" href="#">
+      <svg width="44" height="52" viewBox="0 0 44 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22 3 C22 3 6 24 6 35 C6 44 13 49 22 49 C31 49 38 44 38 35 C38 24 22 3 22 3 Z"
+              stroke="#e8271b" stroke-width="5" fill="none" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">LIFE LINK</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-pill " href="index.html">Home</a>
+      <a class="nav-pill active" href="donor.portal.html">Donor</a>
+      <a class="nav-pill" href="hospital.portal.html">Hospital</a>
+      <a class="nav-pill" href="administrator.dashboard.html">Admin</a>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="page-header">
+    <div class="drop-icon">
+      <svg viewBox="0 0 44 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22 3 C22 3 6 24 6 35 C6 44 13 49 22 49 C31 49 38 44 38 35 C38 24 22 3 22 3 Z"
+              stroke="#d94b4b" stroke-width="4" fill="none" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div>
+      <h1>Donor Portal</h1>
+      <p class="subtitle">Register , log donations , and track your eligibility status</p>
+    </div>
+  </header>
+
+  <!-- Tabs -->
+   <nav class="tabs">
+  <a class="tab" href="donor.account.html">Register</a>
+  <a class="tab active" href="donor.portal.html">My Dashboard</a>
+  <a class="tab" href="history.html">History</a>
+  <a class="tab" href="donor.profile.html">Profile</a>
+  <a class="tab" href="login.html">Logout</a>
+</nav>
+  
+  <!-- Welcome banner -->
+  <div class="welcome-banner">
+    <span class="avatar">🧑</span>
+    <span>Welcome back , <strong>Abisha Khanal</strong></span>
+    <span class="bg-label">Blood Group:<span class="bg-value">O+</span></span>
+  </div>
+
+  <!-- Stat cards -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-value">6</div>
+      <div class="stat-label">Total Donation</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">0</div>
+      <div class="stat-label">Days until eligible</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">2,700</div>
+      <div class="stat-label">ml Donated lifetime</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">18</div>
+      <div class="stat-label">Lives impact</div>
+    </div>
+  </div>
+
+  <!-- Eligibility Countdown -->
+  <section class="eligibility-card">
+    <h2>Eligibility Countdown</h2>
+    <p class="dates">Last Donation: <strong>18 March 2026</strong> . Next Eligible: <strong>16 June 2026</strong></p>
+    <div class="progress-track">
+      <div class="progress-fill"></div>
+    </div>
+    <p class="note">Your are currently in recovery period and will be automatically cleared to donate on 16 June 2026.</p>
+  </section>
+
+  <!-- Quick Actions -->
+   <section class="quick-actions">
+  <h2>Quick Actions</h2>
+  <div class="actions-row">
+    <button class="action-btn">View Donation History</button>
+    <button class="action-btn">Download Certificate</button>
+  </div>
+</section>
+  
+
+  <!-- Update Profile modal -->
+  <div class="modal-overlay" id="profileOverlay">
+    <div class="modal">
+      <button class="modal-close" id="profileModalClose" aria-label="Close">✕</button>
+      <h3>Update Profile</h3>
+      <div class="field">
+        <label for="profilePhone">Phone Number</label>
+        <input type="tel" id="profilePhone" value="">
+      </div>
+      <div class="field">
+        <label for="profileCity">City / District</label>
+        <input type="text" id="profileCity" value="">
+      </div>
+      <div class="field">
+        <label for="profileEmail">Email</label>
+        <input type="email" id="profileEmail" value="">
+      </div>
+      <button class="btn-save" id="saveProfile">Save Changes →</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  var overlay = document.getElementById('profileOverlay');
+
+  document.getElementById('openUpdateProfile').addEventListener('click', function () {
+    overlay.classList.add('open');
+  });
+
+  document.getElementById('profileModalClose').addEventListener('click', function () {
+    overlay.classList.remove('open');
+  });
+
+  overlay.addEventListener('click', function (e) {
+    if (e.target === overlay) overlay.classList.remove('open');
+  });
+
+  document.getElementById('saveProfile').addEventListener('click', function () {
+    overlay.classList.remove('open');
+  });
+</script>
+</body>
+</html>

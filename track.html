@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Portal - Track Orders</title>
+  <style>
+    :root {
+      --navy: #25477e;
+      --navy-dark: #1c3765;
+      --red: #d90429;
+      --red-dark: #8f1d1d;
+      --green-soft: #b6e2b8;
+      --green-dark: #14532d;
+      --blue-badge: #6ec1e4;
+      --yellow-badge: #e3d34a;
+      --ink: #111111;
+      --muted: #555555;
+      --line: #9aa3ad;
+      --bg: #ffffff;
+      --card-border: #8f9aa6;
+      --card-bg: #d9d9d9;
+      --input-bg: #d4d4d4;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      background: #e9edf2;
+      color: var(--ink);
+    }
+
+    .phone {
+      width: 100%;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+    }
+
+    /* ---------- Top navbar ---------- */
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: #2e1212;
+      padding: 12px 32px;
+    }
+
+    .navbar .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+    }
+
+    .navbar .brand-name {
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    .navbar .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .nav-pill {
+      display: inline-block;
+      padding: 9px 28px;
+      border-radius: 999px;
+      background: #d4d4d4;
+      color: #111111;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .nav-pill.active {
+      background: #d97878;
+    }
+
+    /* ---------- Page header ---------- */
+
+    .page-header {
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 26px 20px 20px;
+      border-radius: 0 0 14px 14px;
+    }
+
+    .page-header h1 {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: 0.2px;
+    }
+
+    .page-header h1 .icon {
+      font-size: 26px;
+      vertical-align: -2px;
+      margin-right: 6px;
+    }
+
+    .page-header .subtitle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      font-size: 14px;
+      color: #d7e2f2;
+    }
+
+    .page-header .subtitle .dot {
+      display: inline-flex;
+      align-items: center;
+      margin: 0 10px;
+      font-size: 10px;
+      line-height: 1;
+      color: #d7e2f2;
+    }
+
+    /* ---------- Tab pills ---------- */
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 14px;
+      padding: 20px 24px 8px;
+    }
+
+    @media (min-width: 700px) {
+      .tabs {
+        justify-content: center;
+      }
+    }
+
+    .tab {
+      display: inline-block;
+      padding: 8px 22px;
+      border-radius: 999px;
+      border: 1.5px solid var(--card-border);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    /* ---------- Track Orders ---------- */
+
+    .track-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 26px 40px 60px;
+    }
+
+    .track-section h2 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 30px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px 40px;
+      margin-bottom: 36px;
+    }
+
+    .filters .search-box {
+      flex: 1;
+      min-width: 280px;
+      border: none;
+      border-radius: 999px;
+      background: var(--input-bg);
+      padding: 16px 26px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--ink);
+    }
+
+    .filters .search-box::placeholder {
+      color: #9a958a;
+    }
+
+    .filters .status-select {
+      flex: 1;
+      min-width: 280px;
+      border: none;
+      background: var(--input-bg);
+      padding: 16px 22px;
+      font-size: 16px;
+      font-family: inherit;
+      color: var(--ink);
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='10'><path d='M1 1 L8 8 L15 1' stroke='%23111111' stroke-width='2.5' fill='none' stroke-linecap='round'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 22px center;
+      padding-right: 54px;
+      cursor: pointer;
+    }
+
+    /* ---------- Requisitions card ---------- */
+
+    .req-card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .req-card .card-title {
+      font-size: 22px;
+      font-weight: 600;
+      padding: 24px 26px;
+    }
+
+    .req-card .table-wrap {
+      overflow-x: auto;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .table th:first-child,
+    .table td:first-child {
+      padding-left: 26px;
+    }
+
+    .table th:last-child,
+    .table td:last-child {
+      padding-right: 26px;
+    }
+
+    .table thead th {
+      background: #f2f2f2;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 14px 12px;
+      text-align: left;
+    }
+
+    .table tbody tr {
+      border-bottom: 1px solid #f2f2f2;
+    }
+
+    .table tbody td {
+      padding: 20px 12px;
+      font-size: 15px;
+      vertical-align: middle;
+    }
+
+    .table tbody td.blood {
+      color: var(--red-dark);
+      font-weight: 800;
+    }
+
+    /* ---------- Badges ---------- */
+
+    .badge {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 6px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .badge.priority {
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .badge.approved {
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .badge.dispatched {
+      background: var(--blue-badge);
+      color: var(--ink);
+    }
+
+    .badge.pending {
+      background: var(--yellow-badge);
+      color: var(--ink);
+    }
+
+    @media (max-width: 760px) {
+      .track-section {
+        padding: 26px 16px 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="phone">
+
+  <!-- Top navbar -->
+  <nav class="navbar">
+    <a class="brand" href="#">
+      <svg width="44" height="52" viewBox="0 0 44 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22 3 C22 3 6 24 6 35 C6 44 13 49 22 49 C31 49 38 44 38 35 C38 24 22 3 22 3 Z"
+              stroke="#e8271b" stroke-width="5" fill="none" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">LIFE LINK</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-pill" href="index.html">Home</a>
+      <a class="nav-pill" href="donor.portal.html">Donor</a>
+      <a class="nav-pill active" href="hospital.portal.html">Hospital</a>
+      <a class="nav-pill" href="administrator.dashboard.html">Admin</a>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="page-header">
+    <h1><span class="icon">🏥</span>Hospital portal</h1>
+    <p class="subtitle">
+      <span>Search live inventory</span><span class="dot">•</span><span>Submit blood requisitions</span><span class="dot">•</span><span>Track orders</span>
+    </p>
+  </header>
+
+  <!-- Tabs -->
+  <nav class="tabs">
+    <a class="tab" href="hospital.portal.html">search inventory</a>
+    <a class="tab" href="submit.blood.requisition.html">New Request</a>
+    <a class="tab active" href="track.html">Track Order</a>
+    <a class="tab" href="hospital.registration.html">Register Hospital</a>
+    <a class="tab" href="hospital.profile.html">Profile</a>
+    <a class="tab" href="sign.up.html">Logout</a>
+  </nav>
+
+  <!-- Track Orders -->
+  <section class="track-section">
+    <h2>Track Orders</h2>
+
+    <div class="filters">
+      <input class="search-box" id="reqSearch" type="text" placeholder="Search by Request ID or Patient ID....">
+      <select class="status-select" id="statusFilter">
+        <option value="">All Statuses</option>
+        <option value="Pending">Pending</option>
+        <option value="Approved">Approved</option>
+        <option value="Dispatched">Dispatched</option>
+      </select>
+    </div>
+
+    <div class="req-card">
+      <div class="card-title">Active Requisitions</div>
+      <div class="table-wrap">
+        <table class="table" id="reqTable">
+          <thead>
+            <tr>
+              <th>Req ID</th>
+              <th>Patient</th>
+              <th>Blood Group</th>
+              <th>Volume</th>
+              <th>Priority</th>
+              <th>Submitted</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>REQ-2026-0094</td>
+              <td>PAT-2026-441</td>
+              <td class="blood">B+</td>
+              <td>600 mL</td>
+              <td><span class="badge priority">Critical</span></td>
+              <td>10 Jun 2026</td>
+              <td><span class="badge approved">✓ Approved</span></td>
+            </tr>
+            <tr>
+              <td>REQ-2026-0095</td>
+              <td>PAT-2026-442</td>
+              <td class="blood">O+</td>
+              <td>600 mL</td>
+              <td><span class="badge priority">Urgent</span></td>
+              <td>10 Mar 2026</td>
+              <td><span class="badge dispatched">🚚 Dispatched</span></td>
+            </tr>
+            <tr>
+              <td>REQ-2026-0096</td>
+              <td>PAT-2026-443</td>
+              <td class="blood">B-</td>
+              <td>600 mL</td>
+              <td><span class="badge priority">Urgent</span></td>
+              <td>10 Feb 2026</td>
+              <td><span class="badge pending">⏳ Pending</span></td>
+            </tr>
+            <tr>
+              <td>REQ-2026-0097</td>
+              <td>PAT-2026-444</td>
+              <td class="blood">AB+</td>
+              <td>600 mL</td>
+              <td><span class="badge priority">Standard</span></td>
+              <td>10 Jul 2026</td>
+              <td><span class="badge dispatched">🚚 Dispatched</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  var searchInput = document.getElementById('reqSearch');
+  var statusSelect = document.getElementById('statusFilter');
+
+  function filterRows() {
+    var query = searchInput.value.trim().toLowerCase();
+    var status = statusSelect.value.toLowerCase();
+    var rows = document.querySelectorAll('#reqTable tbody tr');
+    rows.forEach(function (row) {
+      var reqId = row.cells[0].textContent.toLowerCase();
+      var patientId = row.cells[1].textContent.toLowerCase();
+      var rowStatus = row.cells[6].textContent.toLowerCase();
+      var matchesQuery = !query || reqId.includes(query) || patientId.includes(query);
+      var matchesStatus = !status || rowStatus.includes(status);
+      row.style.display = (matchesQuery && matchesStatus) ? '' : 'none';
+    });
+  }
+
+  searchInput.addEventListener('input', filterRows);
+  statusSelect.addEventListener('change', filterRows);
+</script>
+</body>
+</html>

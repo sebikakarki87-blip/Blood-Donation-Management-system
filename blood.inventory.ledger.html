@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrator Dashboard - Inventory</title>
+  <style>
+    :root {
+      --navy: #25477e;
+      --navy-dark: #1c3765;
+      --red: #e8402e;
+      --red-dark: #c0201f;
+      --red-soft: #f4a3a3;
+      --maroon: #a63a3a;
+      --green: #1f7a43;
+      --green-dark: #14532d;
+      --green-soft: #b6e2b8;
+      --gold: #e6cf8b;
+      --gold-soft: #f3e6bd;
+      --yellow-soft: #f7e27e;
+      --amber: #d8a712;
+      --blue-soft: #cfdff0;
+      --ink: #111111;
+      --muted: #555555;
+      --line: #9aa3ad;
+      --bg: #ffffff;
+      --card-border: #8f9aa6;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      background: #e9edf2;
+      color: var(--ink);
+    }
+
+    .phone {
+      width: 100%;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+    }
+
+    /* ---------- Top navbar ---------- */
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: #2e1212;
+      padding: 12px 32px;
+    }
+
+    .navbar .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+    }
+
+    .navbar .brand-name {
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    .navbar .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .nav-pill {
+      display: inline-block;
+      padding: 9px 28px;
+      border-radius: 999px;
+      background: #d4d4d4;
+      color: #111111;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .nav-pill.active {
+      background: #d97878;
+    }
+
+    /* ---------- Page header ---------- */
+
+    .page-header {
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 26px 20px 20px;
+      border-radius: 0 0 14px 14px;
+    }
+
+    .page-header h1 {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: 0.2px;
+    }
+
+    .page-header h1 .icon {
+      font-size: 26px;
+      vertical-align: -2px;
+      margin-right: 6px;
+    }
+
+    .page-header .subtitle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      font-size: 14px;
+      color: #d7e2f2;
+    }
+
+    .page-header .subtitle .dot {
+      display: inline-flex;
+      align-items: center;
+      margin: 0 10px;
+      font-size: 10px;
+      line-height: 1;
+      color: #d7e2f2;
+    }
+
+    /* ---------- Tab pills ---------- */
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 14px;
+      padding: 20px 24px 8px;
+    }
+
+    @media (min-width: 700px) {
+      .tabs {
+        justify-content: center;
+      }
+    }
+
+    .tab {
+      display: inline-block;
+      padding: 8px 22px;
+      border-radius: 999px;
+      border: 1.5px solid var(--card-border);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    /* ---------- Section head (title + button) ---------- */
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 34px 40px 18px;
+    }
+
+    .section-head h2 {
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    .btn-add {
+      display: inline-block;
+      border: none;
+      border-radius: 6px;
+      padding: 14px 26px;
+      font-size: 17px;
+      font-weight: 800;
+      background: var(--maroon);
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+      line-height: 1.2;
+    }
+
+    /* ---------- Alert banner ---------- */
+
+    .alert-banner {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 4px 40px 24px;
+      background: var(--yellow-soft);
+      padding: 16px 22px;
+      font-size: 17px;
+      color: var(--ink);
+    }
+
+    .alert-banner .icon {
+      font-size: 20px;
+    }
+
+    /* ---------- Table ---------- */
+
+    .table-wrap {
+      padding: 0 40px 50px;
+      overflow-x: auto;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .table thead th {
+      background: var(--blue-soft);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 16px 12px;
+      text-align: left;
+    }
+
+    .table tbody td {
+      padding: 22px 12px;
+      font-size: 16px;
+      vertical-align: middle;
+    }
+
+    .table tbody td.bags {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .table tbody td.expiring-date {
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    /* ---------- Badges ---------- */
+
+    .badge {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 6px 18px;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .badge.blood {
+      background: var(--red);
+      color: #ffffff;
+      min-width: 62px;
+    }
+
+    .badge.safe {
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .badge.expiring {
+      background: var(--yellow-soft);
+      color: var(--amber);
+    }
+
+    .badge.low {
+      background: var(--red-soft);
+      color: var(--red-dark);
+    }
+
+    /* ---------- Action buttons ---------- */
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .action-btn {
+      display: inline-block;
+      border: none;
+      border-radius: 999px;
+      padding: 5px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+
+    .action-btn.plus {
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .action-btn.minus {
+      background: var(--red-soft);
+      color: var(--red-dark);
+    }
+
+    .action-btn.flag {
+      background: var(--gold-soft);
+      color: var(--amber);
+    }
+
+    /* ---------- Add Stock modal ---------- */
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fdfcf8;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 34px 44px 40px;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      border: none;
+      background: none;
+      font-size: 26px;
+      font-weight: 400;
+      color: var(--ink);
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal h3 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 24px;
+    }
+
+    .modal .field {
+      margin-bottom: 20px;
+    }
+
+    .modal .field-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .modal .field-row .field {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .modal label {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .modal select,
+    .modal input {
+      width: 100%;
+      border: 1px solid #c9c4b8;
+      border-radius: 8px;
+      background: #fdfcf8;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-family: inherit;
+      color: var(--ink);
+    }
+
+    .modal input::placeholder {
+      color: #9a958a;
+    }
+
+    .btn-submit {
+      display: block;
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      background: #d92c20;
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 800;
+      font-family: inherit;
+      padding: 16px;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+<div class="phone">
+
+  <!-- Top navbar -->
+  <nav class="navbar">
+    <a class="brand" href="#">
+      <svg width="44" height="52" viewBox="0 0 44 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22 3 C22 3 6 24 6 35 C6 44 13 49 22 49 C31 49 38 44 38 35 C38 24 22 3 22 3 Z"
+              stroke="#e8271b" stroke-width="5" fill="none" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">LIFE LINK</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-pill" href="index.html">Home</a>
+      <a class="nav-pill" href="donor.portal.html">Donor</a>
+      <a class="nav-pill" href="hospital.portal.html">Hospital</a>
+      <a class="nav-pill active" href="administrator.dashboard.html">Admin</a>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="page-header">
+    <h1><span class="icon">🛡️</span>Administrator Dashboard</h1>
+    <p class="subtitle">
+      <span>Master control</span><span class="dot">•</span><span>Inventory</span><span class="dot">•</span><span>Donors</span><span class="dot">•</span><span>Hospitals</span><span class="dot">•</span><span>Requisitions</span>
+    </p>
+  </header>
+
+  <!-- Tabs -->
+  <nav class="tabs">
+    <a class="tab" href="administrator.dashboard.html">overview</a>
+    <a class="tab active" href="all.blood.requistions.html">Inventory</a>
+    <a class="tab" href="register.donors.html">Donors</a>
+    <a class="tab" href="all.blood.requistions.html">Requests</a>
+    <a class="tab" href="registered.hospital.html">Hospitals</a>
+    <a class="tab" href="administrator.profile.html">Profile</a>
+    <a class="tab" href="admin.login.html">Logout</a>
+  </nav>
+
+  <!-- Blood Inventory Ledger -->
+  <div class="section-head">
+    <h2>Blood Inventory Ledger</h2>
+    <button class="btn-add">+Add New Stock</button>
+  </div>
+
+  <div class="alert-banner">
+    <span class="icon">⏰</span>
+    <span>3 batches expiring within 7 days.Review and flag for priority use.</span>
+  </div>
+
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Stock ID</th>
+          <th>Blood Group</th>
+          <th>Component</th>
+          <th>Bags</th>
+          <th>Collected</th>
+          <th>Expiry</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>STK-001</td>
+          <td><span class="badge blood">A+</span></td>
+          <td>Whole Blood</td>
+          <td class="bags">142</td>
+          <td>2026-05-20</td>
+          <td>2026-07-10</td>
+          <td><span class="badge safe">safe</span></td>
+          <td>
+            <div class="actions">
+              <button class="action-btn plus">+</button>
+              <button class="action-btn minus">−</button>
+              <button class="action-btn flag">flag</button>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>STK-002</td>
+          <td><span class="badge blood">A-</span></td>
+          <td>Packed Red Cells</td>
+          <td class="bags">38</td>
+          <td>2026-05-28</td>
+          <td>2026-07-18</td>
+          <td><span class="badge safe">safe</span></td>
+          <td>
+            <div class="actions">
+              <button class="action-btn plus">+</button>
+              <button class="action-btn minus">−</button>
+              <button class="action-btn flag">flag</button>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>STK-003</td>
+          <td><span class="badge blood">B+</span></td>
+          <td>Whole Blood</td>
+          <td class="bags">315</td>
+          <td>2026-06-01</td>
+          <td>2026-07-22</td>
+          <td><span class="badge safe">safe</span></td>
+          <td>
+            <div class="actions">
+              <button class="action-btn plus">+</button>
+              <button class="action-btn minus">−</button>
+              <button class="action-btn flag">flag</button>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>STK-004</td>
+          <td><span class="badge blood">B-</span></td>
+          <td>Platelets</td>
+          <td class="bags">22</td>
+          <td>2026-06-05</td>
+          <td class="expiring-date">2026-07-12</td>
+          <td><span class="badge expiring">Expiring</span></td>
+          <td>
+            <div class="actions">
+              <button class="action-btn plus">+</button>
+              <button class="action-btn minus">−</button>
+              <button class="action-btn flag">flag</button>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>STK-005</td>
+          <td><span class="badge blood">AB+</span></td>
+          <td>Whole Blood</td>
+          <td class="bags">89</td>
+          <td>2026-05-15</td>
+          <td>2026-07-05</td>
+          <td><span class="badge safe">safe</span></td>
+          <td>
+            <div class="actions">
+              <button class="action-btn plus">+</button>
+              <button class="action-btn minus">−</button>
+              <button class="action-btn flag">flag</button>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>STK-006</td>
+          <td><span class="badge blood">AB-</span></td>
+          <td>Packed Red Cells</td>
+          <td class="bags">6</td>
+          <td>2026-06-03</td>
+          <td>2026-07-24</td>
+          <td><span class="badge low">Low</span></td>
+          <td>
+            <div class="actions">
+              <button class="action-btn plus">+</button>
+              <button class="action-btn minus">−</button>
+              <button class="action-btn flag">flag</button>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>STK-007</td>
+          <td><span class="badge blood">O+</span></td>
+          <td>Whole Blood</td>
+          <td class="bags">310</td>
+          <td>2026-06-02</td>
+          <td>2026-07-23</td>
+          <td><span class="badge safe">safe</span></td>
+          <td>
+            <div class="actions">
+              <button class="action-btn plus">+</button>
+              <button class="action-btn minus">−</button>
+              <button class="action-btn flag">flag</button>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>STK-008</td>
+          <td><span class="badge blood">O-</span></td>
+          <td>Whole Blood</td>
+          <td class="bags">4</td>
+          <td>2026-06-06</td>
+          <td>2026-07-27</td>
+          <td><span class="badge low">Low</span></td>
+          <td>
+            <div class="actions">
+              <button class="action-btn plus">+</button>
+              <button class="action-btn minus">−</button>
+              <button class="action-btn flag">flag</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Add Blood Stock modal -->
+  <div class="modal-overlay" id="addStockOverlay">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      <h3>Add Blood Stock</h3>
+      <div class="field">
+        <label for="stockGroup">Blood Group</label>
+        <select id="stockGroup">
+          <option>A+</option>
+          <option>A-</option>
+          <option>B+</option>
+          <option>B-</option>
+          <option>AB+</option>
+          <option>AB-</option>
+          <option>O+</option>
+          <option>O-</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="stockComponent">Component</label>
+        <select id="stockComponent">
+          <option>Whole Blood</option>
+          <option>Packed Red Cells</option>
+          <option>Platelets</option>
+          <option>Plasma</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="stockBags">Number of Bags</label>
+          <input type="number" id="stockBags" min="1" placeholder="e.g. 10">
+        </div>
+        <div class="field">
+          <label for="stockCollected">Collection Date</label>
+          <input type="date" id="stockCollected">
+        </div>
+      </div>
+      <div class="field">
+        <label for="stockExpiry">Expiry Date</label>
+        <input type="date" id="stockExpiry">
+      </div>
+      <button class="btn-submit" id="addToLedger">Add to Ledger →</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  var overlay = document.getElementById('addStockOverlay');
+
+  document.querySelector('.btn-add').addEventListener('click', function () {
+    overlay.classList.add('open');
+  });
+
+  document.getElementById('modalClose').addEventListener('click', function () {
+    overlay.classList.remove('open');
+  });
+
+  overlay.addEventListener('click', function (e) {
+    if (e.target === overlay) overlay.classList.remove('open');
+  });
+
+  document.getElementById('addToLedger').addEventListener('click', function () {
+    var group = document.getElementById('stockGroup').value;
+    var component = document.getElementById('stockComponent').value;
+    var bags = document.getElementById('stockBags').value;
+    var collected = document.getElementById('stockCollected').value;
+    var expiry = document.getElementById('stockExpiry').value;
+
+    if (!bags || !collected || !expiry) {
+      alert('Please fill in number of bags, collection date and expiry date.');
+      return;
+    }
+
+    var tbody = document.querySelector('.table tbody');
+    var id = 'STK-' + String(tbody.rows.length + 1).padStart(3, '0');
+    var status = bags <= 10
+      ? '<span class="badge low">Low</span>'
+      : '<span class="badge safe">safe</span>';
+
+    var row = tbody.insertRow();
+    row.innerHTML =
+      '<td>' + id + '</td>' +
+      '<td><span class="badge blood">' + group + '</span></td>' +
+      '<td>' + component + '</td>' +
+      '<td class="bags">' + bags + '</td>' +
+      '<td>' + collected + '</td>' +
+      '<td>' + expiry + '</td>' +
+      '<td>' + status + '</td>' +
+      '<td><div class="actions">' +
+        '<button class="action-btn plus">+</button>' +
+        '<button class="action-btn minus">−</button>' +
+        '<button class="action-btn flag">flag</button>' +
+      '</div></td>';
+
+    document.getElementById('stockBags').value = '';
+    document.getElementById('stockCollected').value = '';
+    document.getElementById('stockExpiry').value = '';
+    overlay.classList.remove('open');
+  });
+</script>
+</body>
+</html>
